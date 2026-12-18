@@ -1,22 +1,25 @@
-# SmartBiz Stage 7 — Public Marketplace & Product Discovery
+# SmartBiz Stage 7 — Visual Marketplace Homepage Upgrade
 
-## What is included
-- Public marketplace page accessible from the header and customer dashboard.
-- Search and category filters for published products.
-- Product cards with optional image, price, stock availability, approved shop name, location and contact details.
-- Seller product form now supports an image URL and an explicit publish checkbox. Existing products stay private until a seller publishes them.
-- Public database policies expose only active, published products belonging to approved sellers with a saved shop profile.
-- Existing seller inventory, sales, admin and shop management features are retained.
+This is a front-end upgrade of the existing Stage 7 marketplace. It retains the existing Supabase configuration, authentication, customer/seller/admin experiences, seller shop management, inventory and sales features, and Stage 7 public product visibility rules.
 
-## Installation
-1. In Supabase SQL Editor, run `supabase/stage7_public_marketplace.sql` once.
-2. Extract this ZIP. Upload the CONTENTS of `SmartBiz_Stage7` into the root of the existing `smartbiz` GitHub repository, replacing files when asked.
-3. Commit the changes and wait for Vercel deployment. No local code editor is required.
+## What changed
+- Shopping-style public homepage with a prominent search area and photographic category tiles.
+- Featured products populated from active, published products belonging to approved sellers with public shop profiles.
+- Search, category filtering and refresh.
+- Seller call-to-action and sign-in/join links.
+- Customers can browse without signing in. A customer account is required to proceed from a product's Buy / enquire action.
+- Responsive desktop and mobile layouts.
+- Category photos are illustrative; product photos and product information come from seller listings.
 
-## Publishing products
-Open Seller dashboard → business workspace → Products & inventory. Add or edit a product, provide an optional public image URL, tick **Publish this product in the public marketplace**, and save. Only approved sellers with a saved shop profile can appear publicly. Unchecked products remain private.
+## Install
+1. Do not rerun the Stage 7 SQL; it has already been run successfully.
+2. Extract this ZIP. Upload the CONTENTS of `SmartBiz_Stage7_Visual_Homepage` into the root of your existing `smartbiz` GitHub repository, replacing the matching files.
+3. Commit the changes and wait for Vercel to deploy.
+4. Open the site and click Marketplace.
 
-## Important
-- Product image URL must be a publicly accessible HTTPS image URL.
-- This stage is product discovery only. Cart, checkout, payment gateway and order processing are later stages.
-- Do not put a Supabase service-role key in browser files.
+## Notes
+- No new database migration is required.
+- Existing products remain private unless an approved seller publishes them.
+- Category photos are sample imagery to make the homepage useful before sellers add listings. Replace them later if desired.
+- Buy / enquire currently enforces customer sign-in. Cart, checkout and order processing are planned for the next stage.
+- Never put a Supabase service-role key in browser files.
