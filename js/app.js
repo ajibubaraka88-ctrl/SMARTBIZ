@@ -96,7 +96,7 @@ async function loadSellerApplicationStatus(profile){
 async function loadSellerApplications(){
  const box=$('applicationsList');box.textContent='Loading seller applications...';
  const {data,error}=await client.from('seller_applications')
-  .select('id,user_id,business_name,business_type,phone,location,description,status,admin_notes,created_at,profiles(email,full_name)')
+  .select('id,user_id,business_name,business_type,phone,location,description,status,admin_notes,created_at,profiles!seller_applications_user_id_fkey(email,full_name)')
   .order('created_at',{ascending:false}).limit(100);
  if(error){box.textContent=error.message;return}
  if(!data?.length){box.textContent='No seller applications have been submitted yet.';return}
