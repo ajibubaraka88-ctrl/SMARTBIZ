@@ -21,6 +21,8 @@
       <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
       <h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to open your SmartBiz workspace.</p>
       <form id="authForm">
+        <div id="fullNameWrap" class="hidden"><label for="fullName">Full name</label><input id="fullName" maxlength="120" autocomplete="name" placeholder="Your name"></div>
+        <div id="accountTypeWrap" class="hidden"><label for="accountType">Account type</label><select id="accountType" required><option value="customer">Customer</option><option value="seller">Seller</option></select><small class="muted">Choose Customer to shop when marketplace features launch, or Seller to apply to open a shop.</small></div>
         <label for="email">Email address</label><input id="email" type="email" required autocomplete="email">
         <label for="password">Password</label><input id="password" type="password" minlength="8" required autocomplete="current-password">
         <button class="primary" id="authSubmit">Log in</button>
