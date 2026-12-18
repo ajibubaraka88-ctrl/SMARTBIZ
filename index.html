@@ -2,102 +2,122 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SmartBiz helps businesses manage sales, products, inventory and business performance.">
-  <meta name="theme-color" content="#101828">
-  <title>SmartBiz — Run your business with clarity</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartBiz</title>
   <link rel="stylesheet" href="css/styles.css">
-  <script src="js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="SmartBiz home">
-      <span class="brand-mark">S</span><span>Smart<span class="brand-accent">Biz</span></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#features" data-en="Features" data-sw="Vipengele">Features</a>
-      <a href="#how-it-works" data-en="How it works" data-sw="Jinsi inavyofanya kazi">How it works</a>
-      <a href="#about" data-en="About" data-sw="Kuhusu">About</a>
-      <a class="nav-login" href="#get-started" data-en="Get started" data-sw="Anza sasa">Get started</a>
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">SW</button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-en="A clearer way to run your business" data-sw="Njia rahisi ya kusimamia biashara yako">A clearer way to run your business</span></div>
-        <h1 data-en="Your business deserves a <em>smarter</em> way to grow." data-sw="Biashara yako inastahili njia <em>mahiri</em> ya kukua.">Your business deserves a <em>smarter</em> way to grow.</h1>
-        <p class="hero-copy" data-en="Keep track of sales, products and stock in one place. Understand your business today and make better decisions for tomorrow." data-sw="Fuatilia mauzo, bidhaa na stoo sehemu moja. Elewa biashara yako leo na ufanye maamuzi bora kwa kesho.">Keep track of sales, products and stock in one place. Understand your business today and make better decisions for tomorrow.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#get-started" data-en="Explore SmartBiz" data-sw="Fahamu SmartBiz">Explore SmartBiz <span>→</span></a>
-          <a class="button button-quiet" href="#features" data-en="Discover features" data-sw="Tazama vipengele">Discover features</a>
-        </div>
-        <div class="trust-note"><span class="trust-icon">✓</span><span data-en="Designed for businesses of every size" data-sw="Imeundwa kwa biashara za ukubwa wote">Designed for businesses of every size</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Illustration of a business performance dashboard">
-        <div class="visual-glow"></div>
-        <div class="dashboard-card">
-          <div class="dash-top"><div><span class="dash-kicker" data-en="BUSINESS OVERVIEW" data-sw="MUHTASARI WA BIASHARA">BUSINESS OVERVIEW</span><strong data-en="Your business at a glance" data-sw="Muhtasari wa biashara yako">Your business at a glance</strong></div><span class="live-pill"><i></i> LIVE</span></div>
-          <div class="metric-grid">
-            <div class="metric"><span data-en="Total sales" data-sw="Jumla ya mauzo">Total sales</span><strong>TSh 2.4M</strong><small class="positive">↗ <span data-en="Sales overview" data-sw="Muhtasari wa mauzo">Sales overview</span></small></div>
-            <div class="metric"><span data-en="Products" data-sw="Bidhaa">Products</span><strong>128</strong><small data-en="In your catalogue" data-sw="Kwenye orodha yako">In your catalogue</small></div>
-          </div>
-          <div class="chart-heading"><strong data-en="Sales activity" data-sw="Mwenendo wa mauzo">Sales activity</strong><span data-en="Illustrative preview" data-sw="Mfano wa mwonekano">Illustrative preview</span></div>
-          <div class="chart" aria-hidden="true">
-            <div class="chart-y"><span>3M</span><span>2M</span><span>1M</span><span>0</span></div>
-            <div class="chart-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:64%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:92%"></i></div>
-          </div>
-          <div class="chart-months"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span></div>
-        </div>
-        <div class="floating-note"><span class="float-icon">↗</span><span><b data-en="Better decisions" data-sw="Maamuzi bora">Better decisions</b><small data-en="Powered by your business data" data-sw="Kwa kutumia takwimu za biashara yako">Powered by your business data</small></span></div>
-      </div>
+<header>
+  <a class="brand" href="#">SmartBiz</a>
+  <div><button id="languageBtn" type="button">Kiswahili</button><button id="logoutBtn" class="hidden" type="button">Log out</button></div>
+</header>
+<main>
+  <section id="welcomePanel" class="welcome">
+    <div><small>YOUR BUSINESS, CLEARER</small><h1>Run your business with confidence.</h1><p>Bring your business records together and make better decisions with SmartBiz.</p><p class="pills">Products & stock · Sales records · Business insights</p></div>
+    <section class="card">
+      <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
+      <h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to open your SmartBiz workspace.</p>
+      <form id="authForm">
+        <label for="email">Email address</label><input id="email" type="email" required autocomplete="email">
+        <label for="password">Password</label><input id="password" type="password" minlength="8" required autocomplete="current-password">
+        <button class="primary" id="authSubmit">Log in</button>
+      </form><p id="authMessage" class="message" role="status"></p>
     </section>
+  </section>
 
-    <section class="value-strip" id="about">
-      <div><strong>01</strong><span data-en="One place for your business" data-sw="Sehemu moja ya biashara yako">One place for your business</span></div>
-      <div><strong>02</strong><span data-en="Clear, useful insights" data-sw="Takwimu zilizo wazi na zenye manufaa">Clear, useful insights</span></div>
-      <div><strong>03</strong><span data-en="Built to grow with you" data-sw="Imejengwa kukua pamoja nawe">Built to grow with you</span></div>
-    </section>
+  <section id="workspacePanel" class="hidden">
+    <small>YOUR WORKSPACE</small><h1>Your businesses</h1><p>Create or open a business workspace.</p>
+    <div class="columns">
+      <section class="card"><h2>Create a business</h2>
+        <form id="businessForm">
+          <label for="businessName">Business name</label><input id="businessName" required maxlength="120">
+          <label for="businessType">Business type</label><select id="businessType"><option>Retail</option><option>Wholesale</option><option>Services</option><option>Food & Beverage</option><option>Manufacturing</option><option>Other</option></select>
+          <label for="businessCurrency">Currency</label><select id="businessCurrency"><option value="TZS">TZS — Tanzanian Shilling</option><option value="USD">USD — US Dollar</option><option value="KES">KES — Kenyan Shilling</option><option value="UGX">UGX — Ugandan Shilling</option></select>
+          <button class="primary">Create workspace</button>
+        </form><p id="businessMessage" class="message" role="status"></p>
+      </section>
+      <section class="card"><h2>Your businesses</h2><div id="businessList">Loading...</div></section>
+    </div>
 
-    <section class="section features-section" id="features">
-      <div class="section-heading">
-        <span class="section-label" data-en="WHAT YOU CAN DO" data-sw="UNACHOWEZA KUFANYA">WHAT YOU CAN DO</span>
-        <h2 data-en="Everything starts with <em>understanding</em> your business." data-sw="Kila kitu huanza kwa <em>kuielewa</em> biashara yako.">Everything starts with <em>understanding</em> your business.</h2>
-        <p data-en="SmartBiz is being built to bring your everyday business activities and useful insights together." data-sw="SmartBiz inajengwa ili kuunganisha shughuli za kila siku za biashara na takwimu muhimu sehemu moja.">SmartBiz is being built to bring your everyday business activities and useful insights together.</p>
+    <section id="selectedBusinessPanel" class="card hidden">
+      <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><button id="changeWorkspaceBtn" type="button">Change workspace</button></div>
+      <p class="notice">Your business workspace is ready. Add your products and keep your stock records up to date.</p>
+      <div class="section-heading"><div><small>STAGE 3</small><h2>Products & inventory</h2></div><button id="refreshProductsBtn" type="button">Refresh</button></div>
+      <div class="columns inventory-columns">
+        <section class="subcard">
+          <h3>Add a product</h3>
+          <form id="productForm">
+            <label for="productName">Product name *</label><input id="productName" required maxlength="120">
+            <label for="productSku">SKU / product code</label><input id="productSku" maxlength="60">
+            <label for="productCategory">Category</label><input id="productCategory" maxlength="80" placeholder="e.g. Drinks, Clothing">
+            <div class="two-fields">
+              <div><label for="productCost">Cost price</label><input id="productCost" type="number" min="0" step="0.01" value="0" required></div>
+              <div><label for="productPrice">Selling price *</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
+            </div>
+            <div class="two-fields">
+              <div><label for="productQuantity">Opening stock *</label><input id="productQuantity" type="number" min="0" step="1" value="0" required></div>
+              <div><label for="productThreshold">Low-stock alert at</label><input id="productThreshold" type="number" min="0" step="1" value="5" required></div>
+            </div>
+            <label for="productUnit">Unit</label><select id="productUnit"><option value="piece">Piece</option><option value="pack">Pack</option><option value="kg">Kilogram (kg)</option><option value="litre">Litre</option><option value="box">Box</option><option value="other">Other</option></select>
+            <button class="primary">Save product</button>
+          </form><p id="productMessage" class="message" role="status"></p>
+        </section>
+        <section class="subcard">
+          <h3>Adjust stock</h3>
+          <form id="stockForm">
+            <label for="stockProduct">Product</label><select id="stockProduct" required><option value="">Add a product first</option></select>
+            <label for="stockAction">Adjustment</label><select id="stockAction"><option value="add">Add stock</option><option value="remove">Remove stock</option></select>
+            <label for="stockAmount">Quantity</label><input id="stockAmount" type="number" min="1" step="1" required>
+            <label for="stockReason">Reason</label><input id="stockReason" maxlength="120" placeholder="e.g. New delivery, damaged items">
+            <button class="primary">Update stock</button>
+          </form><p id="stockMessage" class="message" role="status"></p>
+          <div class="notice compact">Stock adjustments are recorded in a history log. Removing more stock than you have is not allowed.</div>
+        </section>
       </div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-icon icon-purple">▦</span><h3 data-en="Products & inventory" data-sw="Bidhaa na stoo">Products & inventory</h3><p data-en="Organise your products, monitor stock levels and spot items that need attention." data-sw="Panga bidhaa zako, fuatilia kiasi cha stoo na tambua bidhaa zinazohitaji kuangaliwa.">Organise your products, monitor stock levels and spot items that need attention.</p></article>
-        <article class="feature-card"><span class="feature-icon icon-green">↗</span><h3 data-en="Sales tracking" data-sw="Ufuatiliaji wa mauzo">Sales tracking</h3><p data-en="Record sales and build a clearer picture of how your business is performing." data-sw="Rekodi mauzo na pata picha iliyo wazi ya mwenendo wa biashara yako.">Record sales and build a clearer picture of how your business is performing.</p></article>
-        <article class="feature-card"><span class="feature-icon icon-orange">◷</span><h3 data-en="Business insights" data-sw="Takwimu za biashara">Business insights</h3><p data-en="Turn your business records into reports that help you make informed decisions." data-sw="Badilisha kumbukumbu za biashara kuwa ripoti zinazokusaidia kufanya maamuzi sahihi.">Turn your business records into reports that help you make informed decisions.</p></article>
-        <article class="feature-card"><span class="feature-icon icon-blue">✧</span><h3 data-en="Smart recommendations" data-sw="Mapendekezo mahiri">Smart recommendations</h3><p data-en="Our planned intelligence features will help identify trends and opportunities." data-sw="Vipengele vya akili mnemba vinavyopangwa vitasaidia kutambua mwenendo na fursa.">Our planned intelligence features will help identify trends and opportunities.</p></article>
-      </div>
-    </section>
+      <div class="section-heading"><div><h3>Product catalogue</h3><p id="productSummary" class="muted">Loading products...</p></div><input id="productSearch" class="search" type="search" placeholder="Search products"></div>
+      <div id="productList" class="product-list">Loading products...</div>
 
-    <section class="how-section" id="how-it-works">
-      <div class="how-inner">
-        <div><span class="section-label" data-en="SIMPLE BY DESIGN" data-sw="RAHISI KWA MAKUSUDI">SIMPLE BY DESIGN</span><h2 data-en="Spend less time guessing. <em>Know your numbers.</em>" data-sw="Punguza kubahatisha. <em>Fahamu takwimu zako.</em>">Spend less time guessing. <em>Know your numbers.</em></h2></div>
-        <div class="steps">
-          <div class="step"><span>1</span><div><b data-en="Set up your business" data-sw="Sajili biashara yako">Set up your business</b><p data-en="Create your workspace and add your business details." data-sw="Fungua eneo lako la kazi na ongeza taarifa za biashara yako.">Create your workspace and add your business details.</p></div></div>
-          <div class="step"><span>2</span><div><b data-en="Record daily activity" data-sw="Rekodi shughuli za kila siku">Record daily activity</b><p data-en="Manage products, stock and sales as you work." data-sw="Simamia bidhaa, stoo na mauzo unapoendelea na kazi.">Manage products, stock and sales as you work.</p></div></div>
-          <div class="step"><span>3</span><div><b data-en="Learn and improve" data-sw="Jifunze na boresha">Learn and improve</b><p data-en="Use reports and insights to plan your next move." data-sw="Tumia ripoti na takwimu kupanga hatua zako zinazofuata.">Use reports and insights to plan your next move.</p></div></div>
-        </div>
+      <div class="section-heading"><div><small>STAGE 4</small><h2>Sales management</h2></div><button id="refreshSalesBtn" type="button">Refresh sales</button></div>
+      <div class="sales-kpis">
+        <div class="sales-kpi"><span>Recorded sales</span><strong id="salesCount">0</strong></div>
+        <div class="sales-kpi"><span>Recorded revenue</span><strong id="salesRevenue">0.00</strong></div>
       </div>
-    </section>
-
-    <section class="get-started-section" id="get-started">
-      <div class="cta-panel">
-        <div><span class="section-label" data-en="THE SMARTER BUSINESS JOURNEY" data-sw="SAFARI YA BIASHARA MAHIRI">THE SMARTER BUSINESS JOURNEY</span><h2 data-en="Build your business with <em>clarity.</em>" data-sw="Jenga biashara yako kwa <em>uelewa.</em>">Build your business with <em>clarity.</em></h2><p data-en="SmartBiz is taking shape. We're building practical tools to help businesses manage better and grow with confidence." data-sw="SmartBiz inaendelea kujengwa. Tunatengeneza zana za kusaidia biashara kusimamia vizuri na kukua kwa ujasiri.">SmartBiz is taking shape. We're building practical tools to help businesses manage better and grow with confidence.</p></div>
-        <a class="button button-light" href="mailto:hello@smartbiz.example" data-en="Contact the team" data-sw="Wasiliana nasi">Contact the team <span>→</span></a>
+      <div class="columns sales-columns">
+        <section class="subcard">
+          <h3>Record a sale</h3>
+          <form id="saleForm">
+            <label for="saleCustomer">Customer name (optional)</label><input id="saleCustomer" maxlength="120" placeholder="Walk-in customer">
+            <label for="saleProduct">Product *</label><select id="saleProduct" required><option value="">Add a product first</option></select>
+            <div class="two-fields">
+              <div><label for="saleQuantity">Quantity *</label><input id="saleQuantity" type="number" min="1" step="1" value="1" required></div>
+              <div><label for="saleUnitPrice">Unit selling price *</label><input id="saleUnitPrice" type="number" min="0" step="0.01" required></div>
+            </div>
+            <label for="salePayment">Payment method *</label>
+            <select id="salePayment" required>
+              <option value="cash">Cash</option><option value="mobile_money">Mobile money</option>
+              <option value="bank_transfer">Bank transfer</option><option value="credit">Credit</option>
+            </select>
+            <label for="saleNotes">Notes (optional)</label><input id="saleNotes" maxlength="500" placeholder="Additional sale details">
+            <div class="sale-total"><span>Sale total</span><strong id="saleTotal">0.00</strong></div>
+            <button class="primary" id="recordSaleBtn">Record sale & reduce stock</button>
+          </form>
+          <p id="saleMessage" class="message" role="status"></p>
+          <div class="notice compact">Stock is reduced automatically only after the sale is successfully saved. The system will reject a sale when there is not enough stock.</div>
+        </section>
+        <section class="subcard">
+          <h3>Recent sales</h3>
+          <p class="muted">Latest 20 sales for this business.</p>
+          <div id="salesList" class="sales-list">No sales recorded yet.</div>
+        </section>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>Smart<span class="brand-accent">Biz</span></span></a>
-    <p data-en="A smarter way to understand and manage your business." data-sw="Njia mahiri ya kuelewa na kusimamia biashara yako.">A smarter way to understand and manage your business.</p>
-    <span>© <span id="year"></span> SmartBiz. <span data-en="All rights reserved." data-sw="Haki zote zimehifadhiwa.">All rights reserved.</span></span>
-  </footer>
-</body>
-</html>
+      <h3 class="history-title">Recent stock movements</h3>
+      <div id="movementList" class="movement-list">No stock movements yet.</div>
+    </section>
+  </section>
+</main>
+<footer>© <span id="year"></span> SmartBiz — Smarter business decisions.</footer>
+</body></html>
