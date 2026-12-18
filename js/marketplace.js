@@ -1,0 +1,18 @@
+(()=>{
+ const $=id=>document.getElementById(id);let db=null,all=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function init(){const c=window.SMARTBIZ_CONFIG;if(!c?.SUPABASE_URL||!c?.SUPABASE_ANON_KEY)return false;db=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);return true}
+ function open(){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('marketplacePanel').classList.remove('hidden');load()}
+ function close(){ $('marketplacePanel').classList.add('hidden');const profile=window.SMARTBIZ_PROFILE;if(profile?.account_type==='customer')$('customerPanel').classList.remove('hidden');else $('welcomePanel').classList.remove('hidden') }
+ async function load(){const box=$('marketProductList');box.innerHTML='';$('marketMessage').textContent='Loading marketplace...';if(!db&&!init()){$('marketMessage').textContent='Marketplace configuration is missing.';return}
+  const {data,error}=await db.from('products').select('id,business_id,name,category,description,image_url,selling_price,quantity,unit').eq('is_active',true).eq('is_published',true).order('created_at',{ascending:false}).limit(200);
+  if(error){$('marketMessage').textContent=error.message;return}if(!data?.length){all=[];render();$('marketMessage').textContent='No published products are available yet. Please check again soon.';return}
+  const ids=[...new Set(data.map(x=>x.business_id))];const shops=await db.from('seller_shops').select('business_id,shop_name,slug,category,location,phone,logo_url').in('business_id',ids);
+  if(shops.error){$('marketMessage').textContent=shops.error.message;return}
+  const map=new Map((shops.data||[]).map(x=>[x.business_id,x]));all=data.filter(x=>map.has(x.business_id)).map(x=>({...x,shop:map.get(x.business_id)}));
+  const cats=[...new Set(all.map(x=>x.category||x.shop.category).filter(Boolean))].sort();$('marketCategory').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('marketMessage').textContent=`${all.length} product(s) from approved SmartBiz shops`;render();
+ }
+ function render(){const q=$('marketSearch').value.trim().toLowerCase(),cat=$('marketCategory').value;const rows=all.filter(p=>(!cat||(p.category||p.shop.category)===cat)&&[p.name,p.category,p.shop.shop_name,p.shop.location].join(' ').toLowerCase().includes(q));const box=$('marketProductList');if(!rows.length){box.innerHTML='<div class="market-empty">No products match your search.</div>';return}box.innerHTML=rows.map(p=>`<article class="market-product">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:'<div class="market-no-image">No product image</div>'}<div class="market-product-body"><span class="market-category">${esc(p.category||p.shop.category||'General')}</span><h3>${esc(p.name)}</h3><strong class="market-price">${esc(p.selling_price)} </strong><p class="muted">${Number(p.quantity)>0?`${Number(p.quantity)} ${esc(p.unit||'piece')} available`:'Currently out of stock'}</p><div class="market-shop"><b>${esc(p.shop.shop_name)}</b><small>${esc(p.shop.location)}</small></div><details><summary>Product & shop details</summary><p>${esc(p.description||'No additional product description.')}</p><p>Contact shop: ${esc(p.shop.phone)}</p></details></div></article>`).join('')}
+ $('browseMarketBtn').onclick=open;$('customerBrowseBtn').onclick=open;$('marketRefresh').onclick=load;$('marketSearch').oninput=render;$('marketCategory').onchange=render;$('backFromMarket').onclick=close;
+ if(location.hash==='#marketplace')open();
+})();

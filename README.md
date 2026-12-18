@@ -1,43 +1,22 @@
-# SmartBiz Stage 6 — Seller Shop Management
+# SmartBiz Stage 7 — Public Marketplace & Product Discovery
 
-This package continues from the working Stage 5 deployment. It preserves the existing Customer, Seller and Admin accounts, business workspaces, products, stock movements and sales.
+## What is included
+- Public marketplace page accessible from the header and customer dashboard.
+- Search and category filters for published products.
+- Product cards with optional image, price, stock availability, approved shop name, location and contact details.
+- Seller product form now supports an image URL and an explicit publish checkbox. Existing products stay private until a seller publishes them.
+- Public database policies expose only active, published products belonging to approved sellers with a saved shop profile.
+- Existing seller inventory, sales, admin and shop management features are retained.
 
-## What Stage 6 adds
-- Approved sellers can create and edit a shop profile for an existing business workspace.
-- Shop profile fields: shop name, category, contact phone, location, optional email, logo image URL and description.
-- Each shop receives a unique internal URL slug.
-- Admins can view saved seller shop profiles from the Admin dashboard.
-- Shop profiles remain private in this stage. They are NOT published to the public marketplace yet; that is Stage 7.
-- Unapproved sellers cannot create or edit shop profiles. Seller approval remains controlled by SmartBiz Admin.
+## Installation
+1. In Supabase SQL Editor, run `supabase/stage7_public_marketplace.sql` once.
+2. Extract this ZIP. Upload the CONTENTS of `SmartBiz_Stage7` into the root of the existing `smartbiz` GitHub repository, replacing files when asked.
+3. Commit the changes and wait for Vercel deployment. No local code editor is required.
 
-## Step 1 — Run the Stage 6 database SQL
-1. Open Supabase Dashboard → your SmartBiz project → SQL Editor.
-2. Click New query.
-3. Open `supabase/stage6_seller_shop_management.sql` from this package and copy all its contents.
-4. Paste into SQL Editor and click Run.
-5. Confirm Supabase reports Success. Do not rerun Stage 3, 4 or 5 SQL.
+## Publishing products
+Open Seller dashboard → business workspace → Products & inventory. Add or edit a product, provide an optional public image URL, tick **Publish this product in the public marketplace**, and save. Only approved sellers with a saved shop profile can appear publicly. Unchecked products remain private.
 
-## Step 2 — Deploy the website
-1. Extract this ZIP.
-2. Open the `SmartBiz_Stage6` folder.
-3. Upload the contents of that folder (index.html, css, js, supabase and README) to the root of your existing GitHub `smartbiz` repository, replacing the old files.
-4. Commit the changes. Vercel should deploy automatically.
-
-## Step 3 — Test using your existing approved Seller account
-1. Log out of SmartBiz Admin.
-2. Log in using your original Stage 4 Seller account.
-3. Open the existing business workspace.
-4. Find **My shop profile** above Products & Inventory.
-5. Complete the shop name, category, phone and location. Optional fields can be left blank.
-6. Click **Save shop profile**. You should see “Shop profile saved successfully”.
-7. Log out and sign in as Admin. The new shop should appear under **Seller shops**.
-
-## Important notes
-- Do not create another account. Use the original approved Seller account for this test.
-- Do not change your Admin account or existing business data.
-- The logo field accepts an image URL; it does not upload a file.
-- Saving a shop profile does not publish it publicly. Public marketplace listing and product discovery are Stage 7.
-- Existing seller products, stock and sales are not modified by this migration.
-
-## Troubleshooting
-If SQL reports an error, stop and send a screenshot before deploying. If the shop profile form reports a permission error, confirm that the account is approved and that it is a member of the selected business workspace. If GitHub/Vercel deployment fails, send the deployment error screenshot.
+## Important
+- Product image URL must be a publicly accessible HTTPS image URL.
+- This stage is product discovery only. Cart, checkout, payment gateway and order processing are later stages.
+- Do not put a Supabase service-role key in browser files.
