@@ -30,7 +30,37 @@
     </section>
   </section>
 
+
+  <section id="customerPanel" class="card hidden role-panel">
+    <small>CUSTOMER ACCOUNT</small><h1>Welcome to SmartBiz</h1>
+    <p id="customerWelcome">Your customer account is active.</p>
+    <div class="notice">The public marketplace, product browsing, shopping cart and orders will be introduced in the upcoming stages. You can log out safely for now.</div>
+  </section>
+
+  <section id="sellerPanel" class="card hidden role-panel">
+    <small>SELLER ACCOUNT</small><h1 id="sellerStatusTitle">Apply to become a seller</h1>
+    <p id="sellerStatusText">Complete your business details to apply.</p>
+    <form id="sellerApplicationForm">
+      <label for="sellerBusinessName">Business / shop name</label><input id="sellerBusinessName" required maxlength="120">
+      <label for="sellerBusinessType">Business category</label><select id="sellerBusinessType" required><option value="Retail">Retail</option><option value="Wholesale">Wholesale</option><option value="Clothing">Clothing</option><option value="Electronics">Electronics</option><option value="Food & Beverage">Food & Beverage</option><option value="Services">Services</option><option value="Other">Other</option></select>
+      <label for="sellerPhone">Phone number</label><input id="sellerPhone" required maxlength="40">
+      <label for="sellerLocation">Business location</label><input id="sellerLocation" required maxlength="160">
+      <label for="sellerDescription">Business description (optional)</label><textarea id="sellerDescription" maxlength="1000" rows="4"></textarea>
+      <button class="primary" id="sellerApplyBtn">Submit seller application</button>
+    </form><p id="sellerApplicationMessage" class="message" role="status"></p>
+  </section>
+
+  <section id="adminPanel" class="card hidden role-panel">
+    <small>SMARTBIZ ADMINISTRATION</small><h1>Seller applications</h1>
+    <p>Review seller applications before their shops and products become visible in the marketplace.</p>
+    <button id="refreshApplicationsBtn" type="button">Refresh applications</button>
+    <p id="adminMessage" class="message" role="status"></p>
+    <div id="applicationsList">Loading seller applications...</div>
+  </section>
+
   <section id="workspacePanel" class="hidden">
+    <div id="businessManagement">
+      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p>
     <small>YOUR WORKSPACE</small><h1>Your businesses</h1><p>Create or open a business workspace.</p>
     <div class="columns">
       <section class="card"><h2>Create a business</h2>
@@ -119,6 +149,7 @@
       <h3 class="history-title">Recent stock movements</h3>
       <div id="movementList" class="movement-list">No stock movements yet.</div>
     </section>
+    </div>
   </section>
 </main>
 <footer>© <span id="year"></span> SmartBiz — Smarter business decisions.</footer>
