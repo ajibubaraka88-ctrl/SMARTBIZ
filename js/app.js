@@ -10,9 +10,45 @@ const t=k=>words[lang][k]||k;
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(id,s){$(id).textContent=s}
 function init(){const c=window.SMARTBIZ_CONFIG;if(!c||!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY||c.SUPABASE_URL.includes('PASTE_')||c.SUPABASE_ANON_KEY.includes('PASTE_'))return false;client=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);return true}
-function authMode(m){mode=m;$('loginTab').classList.toggle('active',m==='login');$('signupTab').classList.toggle('active',m==='signup');$('authTitle').textContent=t(m==='login'?'welcome':'signupTitle');$('authDescription').textContent=t(m==='login'?'loginDesc':'signupDesc');$('authSubmit').textContent=t(m);$('password').autocomplete=m==='login'?'current-password':'new-password'}
-function workspace(u){user=u;$('welcomePanel').classList.add('hidden');$('workspacePanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('selectedBusinessPanel').classList.add('hidden');business=null;loadBusinesses()}
-function loginView(){user=null;business=null;$('workspacePanel').classList.add('hidden');$('welcomePanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden')}
+function authMode(m){mode=m;$('loginTab').classList.toggle('active',m==='login');$('signupTab').classList.toggle('active',m==='signup');$('authTitle').textContent=t(m==='login'?'welcome':'signupTitle');$('authDescription').textContent=t(m==='login'?'loginDesc':'signupDesc');$('authSubmit').textContent=t(m);$('password').autocomplete=m==='login'?'current-password':'new-password';$('fullNameWrap').classList.toggle('hidden',m==='login');$('accountTypeWrap').classList.toggle('hidden',m==='login')}
+async function workspace(u){
+ user=u;
+ $('welcomePanel').classList.add('hidden');
+ $('customerPanel').classList.add('hidden');
+ $('sellerPanel').classList.add('hidden');
+ $('adminPanel').classList.add('hidden');
+ $('workspacePanel').classList.add('hidden');
+ $('logoutBtn').classList.remove('hidden');
+ $('selectedBusinessPanel').classList.add('hidden');
+ business=null;
+ const {data:profile,error}=await client.from('profiles').select('id,email,full_name,account_type,seller_status').eq('id',u.id).single();
+ if(error||!profile){$('welcomePanel').classList.remove('hidden');msg('authMessage','Your account profile could not be loaded. Check that the Stage 5 SQL migration completed.');return}
+ window.SMARTBIZ_PROFILE=profile;
+ if(profile.account_type==='admin'){
+   $('adminPanel').classList.remove('hidden');
+   await loadSellerApplications();
+ }else if(profile.account_type==='seller'){
+   if(profile.seller_status==='approved'){
+     $('workspacePanel').classList.remove('hidden');
+     $('sellerPanel').classList.add('hidden');
+     $('businessManagement').classList.remove('hidden');
+     $('sellerWorkspaceNotice').textContent='Your seller account is approved. Manage your existing business workspace below.';
+     await loadBusinesses();
+   }else{
+     $('sellerPanel').classList.remove('hidden');
+     await loadSellerApplicationStatus(profile);
+   }
+ }else{
+   $('customerPanel').classList.remove('hidden');
+   $('customerWelcome').textContent=`Welcome${profile.full_name?' '+profile.full_name:''}. Your customer account is active. The marketplace shopping features are coming in the next stages.`;
+ }
+}
+function loginView(){
+ user=null;business=null;window.SMARTBIZ_PROFILE=null;
+ ['workspacePanel','customerPanel','sellerPanel','adminPanel'].forEach(id=>$(id).classList.add('hidden'));
+ $('welcomePanel').classList.remove('hidden');
+ $('logoutBtn').classList.add('hidden');
+}
 async function loadBusinesses(){const box=$('businessList');box.textContent=t('loading');const {data,error}=await client.from('business_members').select('business_id,businesses(id,name,business_type,currency)').eq('user_id',user.id);if(error){box.textContent=error.message;return}box.innerHTML='';const rows=(data||[]).filter(x=>x.businesses);if(!rows.length){box.textContent=t('empty');return}rows.forEach(row=>{const b=row.businesses,div=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p'),btn=document.createElement('button');name.textContent=b.name;meta.textContent=b.business_type+' · '+b.currency;btn.textContent=t('open');btn.onclick=()=>selectBusiness(b);div.className='business-row';div.append(name,meta,btn);box.append(div)})}
 async function selectBusiness(b){business=b;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadProducts();await loadMovements();await loadSales()}
 function money(v){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
@@ -38,6 +74,56 @@ async function loadSales(){
  box.innerHTML=rows.map(s=>`<article class="sale-record"><div><strong>${escapeHTML(s.customer_name||'Walk-in customer')}</strong><small>${escapeHTML(labels[s.payment_method]||s.payment_method)} · ${new Date(s.created_at).toLocaleString()}</small></div><b>${escapeHTML(business.currency)} ${money(s.total_amount)}</b></article>`).join('');
 }
 
+
+async function loadSellerApplicationStatus(profile){
+ const form=$('sellerApplicationForm');
+ const {data,error}=await client.from('seller_applications').select('id,status,admin_notes,business_name').eq('user_id',user.id).maybeSingle();
+ if(error){msg('sellerApplicationMessage',error.message);return}
+ if(profile.seller_status==='pending'){
+   $('sellerStatusTitle').textContent='Application under review';
+   $('sellerStatusText').textContent='Your seller application has been submitted. SmartBiz administrators will review it.';
+   form.classList.add('hidden');
+ }else if(profile.seller_status==='rejected'){
+   $('sellerStatusTitle').textContent='Application not approved';
+   $('sellerStatusText').textContent=(data?.admin_notes?('Admin note: '+data.admin_notes+' — '):'')+'Please contact SmartBiz support if you need help with your application.';
+   form.classList.add('hidden');
+ }else{
+   $('sellerStatusTitle').textContent='Apply to become a seller';
+   $('sellerStatusText').textContent='Complete your business details. Your shop will not be listed publicly until SmartBiz approves your application.';
+   form.classList.remove('hidden');
+ }
+}
+async function loadSellerApplications(){
+ const box=$('applicationsList');box.textContent='Loading seller applications...';
+ const {data,error}=await client.from('seller_applications')
+  .select('id,user_id,business_name,business_type,phone,location,description,status,admin_notes,created_at,profiles(email,full_name)')
+  .order('created_at',{ascending:false}).limit(100);
+ if(error){box.textContent=error.message;return}
+ if(!data?.length){box.textContent='No seller applications have been submitted yet.';return}
+ box.innerHTML=data.map(a=>{
+   const p=a.profiles||{},status=a.status;
+   const actions=status==='pending'?`<div class="application-actions"><button data-approve="${a.id}" class="primary small-button">Approve seller</button><button data-reject="${a.id}" class="danger">Reject</button></div>`:'';
+   return `<article class="application-card">
+    <div class="application-head"><div><strong>${escapeHTML(a.business_name)}</strong><p>${escapeHTML(a.business_type)} · ${escapeHTML(status.toUpperCase())}</p></div><small>${new Date(a.created_at).toLocaleDateString()}</small></div>
+    <p><b>Applicant:</b> ${escapeHTML(p.full_name||'Name not provided')} · ${escapeHTML(p.email||'')}</p>
+    <p><b>Phone:</b> ${escapeHTML(a.phone)} · <b>Location:</b> ${escapeHTML(a.location)}</p>
+    <p>${escapeHTML(a.description||'No business description provided.')}</p>
+    ${a.admin_notes?`<p class="muted"><b>Admin note:</b> ${escapeHTML(a.admin_notes)}</p>`:''}${actions}
+   </article>`;
+ }).join('');
+ box.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>reviewApplication(b.dataset.approve,'approved'));
+ box.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>reviewApplication(b.dataset.reject,'rejected'));
+}
+async function reviewApplication(id,decision){
+ const note=prompt(decision==='approved'?'Optional approval note:':'Reason for rejection (recommended):','');
+ const {error}=await client.rpc('review_seller_application',{
+   application_id_input:id,decision_input:decision,admin_notes_input:note||null
+ });
+ if(error){msg('adminMessage',error.message);return}
+ msg('adminMessage',`Seller application ${decision}.`);
+ await loadSellerApplications();
+}
+
 function renderProducts(){const list=$('productList'),q=$('productSearch').value.trim().toLowerCase();const filtered=products.filter(p=>[p.name,p.sku,p.category].join(' ').toLowerCase().includes(q));$('productSummary').textContent=`${products.length} product(s) · ${products.reduce((n,p)=>n+Number(p.quantity),0)} total units in stock`;if(!filtered.length){list.textContent=products.length?t('searchEmpty'):t('noProducts');return}list.innerHTML=filtered.map(p=>`<article class="product-card"><div class="product-top"><div><strong>${escapeHTML(p.name)}</strong><div class="muted">${escapeHTML(p.sku||'No SKU')} · ${escapeHTML(p.category||'Uncategorised')}</div></div><span class="stock-pill ${Number(p.quantity)<=Number(p.low_stock_threshold)?'low':''}">${Number(p.quantity)<=Number(p.low_stock_threshold)?t('low'):t('ok')}</span></div><div class="product-stats"><span>Cost<br><b>${escapeHTML(business.currency)} ${money(p.cost_price)}</b></span><span>Price<br><b>${escapeHTML(business.currency)} ${money(p.selling_price)}</b></span><span>Stock<br><b>${Number(p.quantity)} ${escapeHTML(p.unit)}</b></span></div><div class="product-actions"><button data-edit="${p.id}">${t('edit')}</button><button class="danger" data-delete="${p.id}">${t('delete')}</button></div></article>`).join('');list.querySelectorAll('[data-delete]').forEach(btn=>btn.onclick=()=>deleteProduct(btn.dataset.delete));list.querySelectorAll('[data-edit]').forEach(btn=>btn.onclick=()=>editProduct(btn.dataset.edit))}
 async function loadProducts(){const {data,error}=await client.from('products').select('*').eq('business_id',business.id).eq('is_active',true).order('name');if(error){$('productList').textContent=error.message;return}products=data||[];renderProducts();const options=products.length?products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} (${p.quantity} ${escapeHTML(p.unit)})</option>`).join(''):'<option value="">Add a product first</option>';$('stockProduct').innerHTML=options;$('saleProduct').innerHTML=options;updateSalePrice()}
 async function loadMovements(){const box=$('movementList');const {data,error}=await client.from('stock_movements').select('id,quantity_change,reason,created_at,products(name,unit)').eq('business_id',business.id).order('created_at',{ascending:false}).limit(10);if(error){box.textContent=error.message;return}if(!data?.length){box.textContent=t('movementsEmpty');return}box.innerHTML=data.map(m=>`<div class="movement-row"><span><b>${escapeHTML(m.products?.name||'Product')}</b><small>${escapeHTML(m.reason||'Stock adjustment')} · ${new Date(m.created_at).toLocaleString()}</small></span><strong class="${m.quantity_change>0?'positive':'negative'}">${m.quantity_change>0?'+':''}${m.quantity_change}</strong></div>`).join('')}
@@ -45,7 +131,27 @@ function clearProductForm(){$('productForm').reset();$('productCost').value='0';
 async function deleteProduct(id){if(!confirm(t('confirmDelete')))return;const {error}=await client.from('products').update({is_active:false}).eq('id',id).eq('business_id',business.id);if(error){msg('productMessage',error.message);return}msg('productMessage','Product archived.');await loadProducts()}
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('productName').value=p.name;$('productSku').value=p.sku||'';$('productCategory').value=p.category||'';$('productCost').value=p.cost_price;$('productPrice').value=p.selling_price;$('productQuantity').value=p.quantity;$('productThreshold').value=p.low_stock_threshold;$('productUnit').value=p.unit;$('productForm').dataset.editId=id;$('productMessage').textContent='Edit the details and save. Stock quantity should be changed using Adjust stock.';$('productQuantity').disabled=true;$('productForm').scrollIntoView({behavior:'smooth'})}
 $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');
-$('authForm').onsubmit=async e=>{e.preventDefault();if(!client&&!init()){msg('authMessage',t('setup'));return}const email=$('email').value.trim(),password=$('password').value;$('authSubmit').disabled=true;const r=mode==='signup'?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});$('authSubmit').disabled=false;if(r.error){msg('authMessage',r.error.message);return}if(mode==='signup'&&!r.data.session){msg('authMessage','Account created. Check your email to confirm, then log in.');return}if(r.data.user)workspace(r.data.user)};
+$('authForm').onsubmit=async e=>{e.preventDefault();if(!client&&!init()){msg('authMessage',t('setup'));return}const email=$('email').value.trim(),password=$('password').value;$('authSubmit').disabled=true;const r=mode==='signup'?await client.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim(),account_type:$('accountType').value}}}):await client.auth.signInWithPassword({email,password});$('authSubmit').disabled=false;if(r.error){msg('authMessage',r.error.message);return}if(mode==='signup'&&!r.data.session){msg('authMessage','Account created. Check your email to confirm, then log in.');return}if(r.data.user)await workspace(r.data.user)};
+
+$('sellerApplicationForm').onsubmit=async e=>{
+ e.preventDefault();if(!user)return;
+ const btn=$('sellerApplyBtn');btn.disabled=true;
+ const {error}=await client.from('seller_applications').insert({
+   user_id:user.id,
+   business_name:$('sellerBusinessName').value.trim(),
+   business_type:$('sellerBusinessType').value,
+   phone:$('sellerPhone').value.trim(),
+   location:$('sellerLocation').value.trim(),
+   description:$('sellerDescription').value.trim()||null,
+   status:'pending'
+ });
+ btn.disabled=false;
+ if(error){msg('sellerApplicationMessage',error.message);return}
+ msg('sellerApplicationMessage','Application submitted successfully. Your shop is waiting for SmartBiz approval.');
+ await workspace(user);
+};
+$('refreshApplicationsBtn').onclick=loadSellerApplications;
+
 $('businessForm').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;const {data,error}=await client.rpc('create_business',{business_name:$('businessName').value.trim(),business_type_input:$('businessType').value,currency_input:$('businessCurrency').value});button.disabled=false;if(error){msg('businessMessage',error.message);return}msg('businessMessage',t('created'));$('businessForm').reset();await loadBusinesses();const r=await client.from('businesses').select('id,name,business_type,currency').eq('id',data).single();if(r.data)selectBusiness(r.data)};
 $('productForm').onsubmit=async e=>{e.preventDefault();if(!business)return;const btn=e.submitter;btn.disabled=true;const editId=$('productForm').dataset.editId;const payload={business_id:business.id,name:$('productName').value.trim(),sku:$('productSku').value.trim()||null,category:$('productCategory').value.trim()||null,cost_price:Number($('productCost').value),selling_price:Number($('productPrice').value),low_stock_threshold:Number($('productThreshold').value),unit:$('productUnit').value};let result;if(editId)result=await client.from('products').update(payload).eq('id',editId).eq('business_id',business.id);else{payload.quantity=Number($('productQuantity').value);result=await client.from('products').insert(payload)}btn.disabled=false;if(result.error){msg('productMessage',result.error.message);return}$('productQuantity').disabled=false;clearProductForm();msg('productMessage',t('productSaved'));await loadProducts()};
 $('stockForm').onsubmit=async e=>{e.preventDefault();if(!business)return;const btn=e.submitter;btn.disabled=true;const {data,error}=await client.rpc('adjust_product_stock',{product_id_input:$('stockProduct').value,quantity_change_input:Number($('stockAmount').value)*($('stockAction').value==='add'?1:-1),reason_input:$('stockReason').value.trim()||'Manual adjustment'});btn.disabled=false;if(error){msg('stockMessage',error.message);return}$('stockForm').reset();msg('stockMessage',t('stockSaved'));await loadProducts();await loadMovements()};

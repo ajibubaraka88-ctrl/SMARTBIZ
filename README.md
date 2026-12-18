@@ -1,40 +1,56 @@
-# SmartBiz — Stage 4: Sales Management
+# SmartBiz — Stage 5: User Accounts and Roles
 
-This package extends the supplied SmartBiz Stage 3 Products & Inventory application. It preserves the existing login, business workspaces, product catalogue, stock adjustments and stock movement history.
+This package extends SmartBiz Stage 4. It preserves the existing seller workspace, products, inventory, stock movement history and sales features.
 
-## Stage 4 features
-- Record a sale for one product at a time.
-- Optional customer name and sale notes.
-- Payment method labels: cash, mobile money, bank transfer or credit.
-- Sale total calculation.
-- Automatic stock deduction after a successful sale.
-- Sales history and recorded-sales/revenue summary.
-- Sale item snapshots of product name, unit cost and selling price for future reporting.
-- Stock movement log entry for each sale.
-- Database-side validation prevents negative stock. Sale, sale items, stock deduction and movement log are committed together or rolled back together.
+## What Stage 5 adds
+- Public registration choice: Customer or Seller.
+- Customer accounts can register freely.
+- Seller accounts submit a business application for SmartBiz review.
+- Pending or rejected sellers cannot open the seller workspace or publish a shop.
+- Approved sellers can access their existing seller workspace (existing Stage 3/4 businesses are preserved and treated as approved sellers).
+- Administrator dashboard to review seller applications and approve or reject them.
+- Account profiles and seller-approval status stored in Supabase.
 
-**Important:** Payment methods are recorded as labels only. This version does not connect to mobile-money providers or banks, and selecting Credit does not create a full receivables/repayment system. The first sales screen records one product per sale; multi-product carts, receipts and customer accounts can be added in a later stage.
+The public product marketplace, customer shopping/cart, online orders, messaging and payment processing are later stages. Approval in Stage 5 establishes seller eligibility; public shop listings will be built in a later stage.
 
-## Database migration — do this first
-Stage 3 must already be installed successfully.
+## Step 1 — Apply the database migration
+Prerequisite: Foundation, Stage 3 and Stage 4 SQL migrations must already have completed.
 
-1. Open your Supabase project and go to **SQL Editor**.
-2. Choose **New query**.
-3. Open `supabase/stage4_sales.sql` from this package.
-4. Copy the entire SQL file into the query editor and click **Run**.
-5. Confirm Supabase reports success.
+1. Open Supabase → SQL Editor → New query.
+2. Open `supabase/stage5_user_accounts_roles.sql`.
+3. Copy the full file into SQL Editor and click Run.
+4. Confirm the migration succeeds.
 
-Do not rerun the original Foundation schema or the Stage 3 migration. This Stage 4 SQL is an additive migration and does not delete existing business, product or stock records.
+This migration adds `profiles` and `seller_applications`, role/security functions and a seller-review function. It does not delete existing businesses, products, stock or sales.
 
-## Upload to GitHub
-Upload the contents of the `SmartBiz_Stage4` folder to the root of your existing `smartbiz` repository, replacing the previous Stage 3 files when GitHub asks. Keep the folder structure (`css`, `js`, `supabase`) intact.
+## Step 2 — Make your own account the first SmartBiz administrator
+Admin accounts must be granted manually by the project owner; nobody can choose Admin on the public sign-up form.
 
-## Test safely
-Use a test product first. Add a product with a known stock quantity, record a small sale, and confirm:
-- The sale appears in Recent sales.
-- The product stock decreases by the sold quantity.
-- A negative stock movement appears in Recent stock movements.
-- Attempting to sell more than the available quantity is rejected.
+1. Create a separate SmartBiz account using an email address you control. Register it as a Customer and confirm the email if Supabase requests it. Use this account only for platform administration so your existing seller account and seller workspace remain separate.
+2. In SQL Editor, create a separate new query and run this statement after replacing the example email with the dedicated administrator account's login email:
 
-## Configuration and security
-`js/config.js` retains the Supabase Project URL and browser Publishable key from the uploaded Stage 3 package. A publishable key is intended for browser use. Never place a Supabase `service_role` or secret key in browser files.
+```sql
+update public.profiles
+set account_type = 'admin', updated_at = now()
+where email = lower('REPLACE_WITH_YOUR_SMARTBIZ_ADMIN_EMAIL');
+```
+
+3. Check the result. It should update exactly one profile row. If it updates zero rows, log in to SmartBiz once with the new administrator account so the profile is created, then retry with the exact email used for that account.
+
+Do not share your password or secret/service_role keys. Never grant admin to an account you do not control.
+
+## Step 3 — Upload to GitHub
+Upload the contents of the `SmartBiz_Stage5` folder to the root of your existing `smartbiz` repository, replacing the previous Stage 4 files. Keep `css`, `js` and `supabase` folders at the repository root. Commit the changes. Vercel should deploy from the connected GitHub repository.
+
+## Step 4 — Test roles
+- Create a new Customer account. It should see the customer welcome screen, not the seller workspace.
+- Create a new Seller account. Submit a seller application; it should show Pending review.
+- Log in with the administrator account. Review the seller application and approve or reject it.
+- Log back in as the seller. Approval should make the seller workspace available.
+- Log in with your existing seller account. Its existing businesses, products and sales should still be available.
+
+## Important
+- Supabase email confirmation settings still apply to new registrations.
+- Seller approval does not yet publish a public shop; public marketplace listings are a later stage.
+- Payment gateway integration, customer shopping cart, orders, delivery and buyer-seller messaging are not part of Stage 5.
+- Browser configuration continues to use the existing Supabase URL and publishable key in `js/config.js`. Never put a service_role key in browser code.
