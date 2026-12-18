@@ -27,6 +27,7 @@ async function workspace(u){
  if(profile.account_type==='admin'){
    $('adminPanel').classList.remove('hidden');
    await loadSellerApplications();
+   await loadSellerShops();
  }else if(profile.account_type==='seller'){
    if(profile.seller_status==='approved'){
      $('workspacePanel').classList.remove('hidden');
