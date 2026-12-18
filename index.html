@@ -9,11 +9,12 @@
   <script src="js/config.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/marketplace.js"></script>
+  <script defer src="js/stage8.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="#">SmartBiz</a>
-  <div class="header-actions"><button id="browseMarketBtn" type="button">Marketplace</button><button id="headerAccountBtn" type="button">Sign in / Join</button><button id="languageBtn" type="button">Kiswahili</button><button id="logoutBtn" class="hidden" type="button">Log out</button></div>
+  <div class="header-actions"><button id="browseMarketBtn" type="button">Marketplace</button><button id="openCartBtn" type="button">Cart <span id="cartCount">0</span></button><button id="headerAccountBtn" type="button">Sign in / Join</button><button id="languageBtn" type="button">Kiswahili</button><button id="logoutBtn" class="hidden" type="button">Log out</button></div>
 </header>
 <main>
   <section id="welcomePanel" class="welcome">
@@ -63,8 +64,26 @@
   <section id="customerPanel" class="card hidden role-panel">
     <small>CUSTOMER ACCOUNT</small><h1>Welcome to SmartBiz</h1>
     <p id="customerWelcome">Your customer account is active.</p>
-    <div class="notice">Browse products from approved SmartBiz sellers. Shopping cart and ordering will arrive in a later stage.</div><button id="customerBrowseBtn" class="primary" type="button">Browse marketplace</button>
+    <div class="customer-actions"><button id="customerBrowseBtn" class="primary" type="button">Continue shopping</button><button id="customerCartBtn" type="button">View shopping cart</button></div>
+    <h2 class="order-heading">My orders</h2><p id="customerOrderMessage" class="message" role="status"></p><div id="customerOrders" class="order-list">Your orders will appear here.</div>
   </section>
+
+  <section id="cartPanel" class="card role-panel hidden">
+    <div class="section-title"><div><small>YOUR SHOPPING</small><h1>Your cart</h1><p>Review your items before checkout.</p></div><button id="cartContinueBtn" type="button">Continue shopping</button></div>
+    <div id="cartItems" class="cart-items"></div><div class="cart-summary"><span>Estimated total</span><strong id="cartTotal">TZS 0</strong></div>
+    <button id="checkoutBtn" class="primary" type="button">Proceed to checkout</button><p id="cartMessage" class="message" role="status"></p>
+    <section id="checkoutPanel" class="checkout-panel hidden"><h2>Delivery & order details</h2><form id="checkoutForm">
+      <label for="checkoutName">Full name *</label><input id="checkoutName" required maxlength="120">
+      <label for="checkoutPhone">Phone number *</label><input id="checkoutPhone" required maxlength="40" placeholder="e.g. 07XX XXX XXX">
+      <label for="checkoutLocation">Delivery address / location *</label><textarea id="checkoutLocation" required maxlength="500" rows="3" placeholder="Area, street, ward and city"></textarea>
+      <label for="checkoutNotes">Order notes (optional)</label><textarea id="checkoutNotes" maxlength="500" rows="2"></textarea>
+      <label for="checkoutPayment">Preferred payment method *</label><select id="checkoutPayment" required><option value="cash_on_delivery">Cash on delivery / collection</option><option value="mobile_money">Mobile money (payment arranged with seller)</option><option value="bank_transfer">Bank transfer (payment arranged with seller)</option></select>
+      <div class="notice compact">No payment is collected by SmartBiz in this stage. Your order is submitted as payment pending.</div>
+      <button id="placeOrderBtn" class="primary" type="submit">Place order</button>
+    </form></section>
+  </section>
+
+  <section id="sellerOrdersPanel" class="card hidden role-panel"><button id="sellerOrdersBack" type="button">Back to seller workspace</button><small>SELLER WORKSPACE</small><h2>Customer orders</h2><p>Orders containing products from your shop.</p><button id="refreshSellerOrders" type="button">Refresh orders</button><p id="sellerOrderMessage" class="message"></p><div id="sellerOrders" class="order-list">Loading orders...</div></section>
 
   <section id="sellerPanel" class="card hidden role-panel">
     <small>SELLER ACCOUNT</small><h1 id="sellerStatusTitle">Apply to become a seller</h1>
@@ -87,12 +106,12 @@
     <div id="applicationsList">Loading seller applications...</div>
     <div class="section-heading"><h2>Seller shops</h2><button id="refreshShopsBtn" type="button">Refresh shops</button></div>
     <p class="muted">Approved sellers' shop profiles. Public listing will be enabled in a later marketplace stage.</p>
-    <div id="adminShopsList">Loading seller shops...</div>
+    <div id="adminShopsList">Loading seller shops...</div><div class="section-heading"><h2>Marketplace orders</h2><button id="refreshAdminOrders" type="button">Refresh orders</button></div><p id="adminOrderMessage" class="message"></p><div id="adminOrders" class="order-list">Loading orders...</div>
   </section>
 
   <section id="workspacePanel" class="hidden">
     <div id="businessManagement">
-      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p>
+      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerOrdersToggle" type="button">View customer orders</button>
     <small>YOUR WORKSPACE</small><h1>Your businesses</h1><p>Create or open a business workspace.</p>
     <div class="columns">
       <section class="card"><h2>Create a business</h2>

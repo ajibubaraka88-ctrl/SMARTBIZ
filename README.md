@@ -1,25 +1,23 @@
-# SmartBiz Stage 7 — Visual Marketplace Homepage Upgrade
+# SmartBiz Stage 8 — Shopping Cart & Orders
 
-This is a front-end upgrade of the existing Stage 7 marketplace. It retains the existing Supabase configuration, authentication, customer/seller/admin experiences, seller shop management, inventory and sales features, and Stage 7 public product visibility rules.
+## What this upgrade adds
+- Public visitors can add published products from approved shops to a browser cart.
+- Cart persists in the same browser while the customer signs in/registers.
+- Customer checkout requires a customer account and delivery/contact details.
+- Checkout creates one seller-specific order per shop in a multi-shop cart.
+- Stock is validated and deducted atomically during successful checkout; stock movements are recorded.
+- Customers can see their order history. Sellers can view their own orders and update fulfilment status. Admins can view marketplace orders.
+- Payment is recorded as pending; no gateway or money collection is implemented.
 
-## What changed
-- Shopping-style public homepage with a prominent search area and photographic category tiles.
-- Featured products populated from active, published products belonging to approved sellers with public shop profiles.
-- Search, category filtering and refresh.
-- Seller call-to-action and sign-in/join links.
-- Customers can browse without signing in. A customer account is required to proceed from a product's Buy / enquire action.
-- Responsive desktop and mobile layouts.
-- Category photos are illustrative; product photos and product information come from seller listings.
-
-## Install
-1. Do not rerun the Stage 7 SQL; it has already been run successfully.
-2. Extract this ZIP. Upload the CONTENTS of `SmartBiz_Stage7_Visual_Homepage` into the root of your existing `smartbiz` GitHub repository, replacing the matching files.
-3. Commit the changes and wait for Vercel to deploy.
-4. Open the site and click Marketplace.
+## Installation
+1. In Supabase SQL Editor, run `supabase/stage8_shopping_cart_orders.sql` once.
+2. Extract this ZIP and upload everything inside the `SmartBiz_Stage8_Shopping_Cart_Orders` folder to the existing GitHub repository root, replacing matching files.
+3. Commit and wait for Vercel deployment.
+4. Test with a customer account and a published product with stock available.
 
 ## Notes
-- No new database migration is required.
-- Existing products remain private unless an approved seller publishes them.
-- Category photos are sample imagery to make the homepage useful before sellers add listings. Replace them later if desired.
-- Buy / enquire currently enforces customer sign-in. Cart, checkout and order processing are planned for the next stage.
-- Never put a Supabase service-role key in browser files.
+- Existing Stage 3–7 SQL migrations are included for reference only. Do not rerun them.
+- Customers must use a Customer account. Seller/admin accounts cannot place customer orders.
+- Sellers can only view/manage orders for their own business.
+- Orders are split by shop so each seller has an independent order to fulfil.
+- Cash on delivery/collection, mobile money and bank transfer are recorded as preferences only. All orders start with payment status `pending`.
