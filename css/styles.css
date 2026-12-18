@@ -27,3 +27,6 @@ textarea{width:100%;min-height:84px;border:1px solid #d7e0eb;border-radius:8px;p
 @media(max-width:720px){.application-head{flex-direction:column}.application-actions{flex-direction:column}.application-actions button{width:100%}}
 
 .role-panel{max-width:760px;margin:32px auto;padding:28px}.role-panel form{display:grid;gap:10px}.role-panel textarea{width:100%;padding:12px;border:1px solid #d8dee8;border-radius:8px;font:inherit}.application-card{border:1px solid #e1e6ee;border-radius:10px;padding:16px;margin:14px 0}.application-head{display:flex;justify-content:space-between;gap:12px}.application-actions{display:flex;gap:10px;flex-wrap:wrap}.small-button{padding:8px 12px}.danger{background:#fff0f0;color:#a32626;border:1px solid #e7bcbc;border-radius:8px;padding:8px 12px;cursor:pointer}
+
+/* Stage 6 seller shop profile */
+.shop-panel{margin:24px 0;padding:22px;border:1px solid #dfe6ef;border-radius:16px;background:#fff}.shop-panel .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.shop-panel .section-heading h2{margin:5px 0}.shop-panel textarea{width:100%;box-sizing:border-box}.shop-panel input,.shop-panel select{width:100%;box-sizing:border-box}.shop-panel .notice{margin-top:16px}

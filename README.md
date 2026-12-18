@@ -1,56 +1,43 @@
-# SmartBiz — Stage 5: User Accounts and Roles
+# SmartBiz Stage 6 — Seller Shop Management
 
-This package extends SmartBiz Stage 4. It preserves the existing seller workspace, products, inventory, stock movement history and sales features.
+This package continues from the working Stage 5 deployment. It preserves the existing Customer, Seller and Admin accounts, business workspaces, products, stock movements and sales.
 
-## What Stage 5 adds
-- Public registration choice: Customer or Seller.
-- Customer accounts can register freely.
-- Seller accounts submit a business application for SmartBiz review.
-- Pending or rejected sellers cannot open the seller workspace or publish a shop.
-- Approved sellers can access their existing seller workspace (existing Stage 3/4 businesses are preserved and treated as approved sellers).
-- Administrator dashboard to review seller applications and approve or reject them.
-- Account profiles and seller-approval status stored in Supabase.
+## What Stage 6 adds
+- Approved sellers can create and edit a shop profile for an existing business workspace.
+- Shop profile fields: shop name, category, contact phone, location, optional email, logo image URL and description.
+- Each shop receives a unique internal URL slug.
+- Admins can view saved seller shop profiles from the Admin dashboard.
+- Shop profiles remain private in this stage. They are NOT published to the public marketplace yet; that is Stage 7.
+- Unapproved sellers cannot create or edit shop profiles. Seller approval remains controlled by SmartBiz Admin.
 
-The public product marketplace, customer shopping/cart, online orders, messaging and payment processing are later stages. Approval in Stage 5 establishes seller eligibility; public shop listings will be built in a later stage.
+## Step 1 — Run the Stage 6 database SQL
+1. Open Supabase Dashboard → your SmartBiz project → SQL Editor.
+2. Click New query.
+3. Open `supabase/stage6_seller_shop_management.sql` from this package and copy all its contents.
+4. Paste into SQL Editor and click Run.
+5. Confirm Supabase reports Success. Do not rerun Stage 3, 4 or 5 SQL.
 
-## Step 1 — Apply the database migration
-Prerequisite: Foundation, Stage 3 and Stage 4 SQL migrations must already have completed.
+## Step 2 — Deploy the website
+1. Extract this ZIP.
+2. Open the `SmartBiz_Stage6` folder.
+3. Upload the contents of that folder (index.html, css, js, supabase and README) to the root of your existing GitHub `smartbiz` repository, replacing the old files.
+4. Commit the changes. Vercel should deploy automatically.
 
-1. Open Supabase → SQL Editor → New query.
-2. Open `supabase/stage5_user_accounts_roles.sql`.
-3. Copy the full file into SQL Editor and click Run.
-4. Confirm the migration succeeds.
+## Step 3 — Test using your existing approved Seller account
+1. Log out of SmartBiz Admin.
+2. Log in using your original Stage 4 Seller account.
+3. Open the existing business workspace.
+4. Find **My shop profile** above Products & Inventory.
+5. Complete the shop name, category, phone and location. Optional fields can be left blank.
+6. Click **Save shop profile**. You should see “Shop profile saved successfully”.
+7. Log out and sign in as Admin. The new shop should appear under **Seller shops**.
 
-This migration adds `profiles` and `seller_applications`, role/security functions and a seller-review function. It does not delete existing businesses, products, stock or sales.
+## Important notes
+- Do not create another account. Use the original approved Seller account for this test.
+- Do not change your Admin account or existing business data.
+- The logo field accepts an image URL; it does not upload a file.
+- Saving a shop profile does not publish it publicly. Public marketplace listing and product discovery are Stage 7.
+- Existing seller products, stock and sales are not modified by this migration.
 
-## Step 2 — Make your own account the first SmartBiz administrator
-Admin accounts must be granted manually by the project owner; nobody can choose Admin on the public sign-up form.
-
-1. Create a separate SmartBiz account using an email address you control. Register it as a Customer and confirm the email if Supabase requests it. Use this account only for platform administration so your existing seller account and seller workspace remain separate.
-2. In SQL Editor, create a separate new query and run this statement after replacing the example email with the dedicated administrator account's login email:
-
-```sql
-update public.profiles
-set account_type = 'admin', updated_at = now()
-where email = lower('REPLACE_WITH_YOUR_SMARTBIZ_ADMIN_EMAIL');
-```
-
-3. Check the result. It should update exactly one profile row. If it updates zero rows, log in to SmartBiz once with the new administrator account so the profile is created, then retry with the exact email used for that account.
-
-Do not share your password or secret/service_role keys. Never grant admin to an account you do not control.
-
-## Step 3 — Upload to GitHub
-Upload the contents of the `SmartBiz_Stage5` folder to the root of your existing `smartbiz` repository, replacing the previous Stage 4 files. Keep `css`, `js` and `supabase` folders at the repository root. Commit the changes. Vercel should deploy from the connected GitHub repository.
-
-## Step 4 — Test roles
-- Create a new Customer account. It should see the customer welcome screen, not the seller workspace.
-- Create a new Seller account. Submit a seller application; it should show Pending review.
-- Log in with the administrator account. Review the seller application and approve or reject it.
-- Log back in as the seller. Approval should make the seller workspace available.
-- Log in with your existing seller account. Its existing businesses, products and sales should still be available.
-
-## Important
-- Supabase email confirmation settings still apply to new registrations.
-- Seller approval does not yet publish a public shop; public marketplace listings are a later stage.
-- Payment gateway integration, customer shopping cart, orders, delivery and buyer-seller messaging are not part of Stage 5.
-- Browser configuration continues to use the existing Supabase URL and publishable key in `js/config.js`. Never put a service_role key in browser code.
+## Troubleshooting
+If SQL reports an error, stop and send a screenshot before deploying. If the shop profile form reports a permission error, confirm that the account is approved and that it is a member of the selected business workspace. If GitHub/Vercel deployment fails, send the deployment error screenshot.

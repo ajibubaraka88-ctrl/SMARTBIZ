@@ -50,7 +50,7 @@ function loginView(){
  $('logoutBtn').classList.add('hidden');
 }
 async function loadBusinesses(){const box=$('businessList');box.textContent=t('loading');const {data,error}=await client.from('business_members').select('business_id,businesses(id,name,business_type,currency)').eq('user_id',user.id);if(error){box.textContent=error.message;return}box.innerHTML='';const rows=(data||[]).filter(x=>x.businesses);if(!rows.length){box.textContent=t('empty');return}rows.forEach(row=>{const b=row.businesses,div=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p'),btn=document.createElement('button');name.textContent=b.name;meta.textContent=b.business_type+' · '+b.currency;btn.textContent=t('open');btn.onclick=()=>selectBusiness(b);div.className='business-row';div.append(name,meta,btn);box.append(div)})}
-async function selectBusiness(b){business=b;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadProducts();await loadMovements();await loadSales()}
+async function selectBusiness(b){business=b;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales()}
 function money(v){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
 
 function updateSalePrice(){
@@ -58,6 +58,29 @@ function updateSalePrice(){
  if(p && !$('saleUnitPrice').dataset.userEdited) $('saleUnitPrice').value=Number(p.selling_price).toFixed(2);
  const qty=Math.max(0,Number($('saleQuantity').value||0)),price=Math.max(0,Number($('saleUnitPrice').value||0));
  $('saleTotal').textContent=business.currency+' '+money(qty*price);
+}
+function slugify(value){return String(value||'shop').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,55)||'shop'}
+async function loadShopProfile(){
+ if(!business||!user)return;
+ const {data,error}=await client.from('seller_shops').select('id,shop_name,slug,category,description,phone,email,location,logo_url,shop_status').eq('business_id',business.id).maybeSingle();
+ if(error){msg('shopMessage',error.message);return}
+ $('shopForm').dataset.shopId=data?.id||'';
+ $('shopName').value=data?.shop_name||business.name||'';
+ $('shopCategory').value=data?.category||'Retail';
+ $('shopPhone').value=data?.phone||'';
+ $('shopLocation').value=data?.location||'';
+ $('shopEmail').value=data?.email||'';
+ $('shopLogoUrl').value=data?.logo_url||'';
+ $('shopDescription').value=data?.description||'';
+ $('shopStatus').textContent=data?.shop_status==='ready'?'Profile saved':'Not set up';
+ msg('shopMessage',data?`Saved shop profile · private URL slug: ${data.slug}`:'Complete the details and save your shop profile.');
+}
+async function loadSellerShops(){
+ const box=$('adminShopsList');if(!box)return;box.textContent='Loading seller shops...';
+ const {data,error}=await client.from('seller_shops').select('id,shop_name,slug,category,phone,email,location,shop_status,created_at,seller_user_id').order('updated_at',{ascending:false}).limit(100);
+ if(error){box.textContent=error.message;return}
+ if(!data?.length){box.textContent='No seller shop profiles have been created yet.';return}
+ box.innerHTML=data.map(x=>`<article class="application-card"><div class="application-head"><div><strong>${escapeHTML(x.shop_name)}</strong><p>${escapeHTML(x.category)} · ${escapeHTML(x.shop_status.toUpperCase())}</p></div><small>${new Date(x.created_at).toLocaleDateString()}</small></div><p><b>Location:</b> ${escapeHTML(x.location)} · <b>Phone:</b> ${escapeHTML(x.phone)}</p><p><b>Shop URL slug:</b> ${escapeHTML(x.slug)}</p><p class="muted">Seller account: ${escapeHTML(x.seller_user_id)}</p></article>`).join('');
 }
 async function loadSales(){
  if(!business)return;
@@ -152,6 +175,19 @@ $('sellerApplicationForm').onsubmit=async e=>{
 };
 $('refreshApplicationsBtn').onclick=loadSellerApplications;
 
+$('shopForm').onsubmit=async e=>{
+ e.preventDefault();if(!business||!user)return;
+ const btn=$('saveShopBtn');btn.disabled=true;
+ const shopName=$('shopName').value.trim();
+ const payload={business_id:business.id,seller_user_id:user.id,shop_name:shopName,slug:slugify(shopName)+'-'+business.id.slice(0,6),category:$('shopCategory').value,phone:$('shopPhone').value.trim(),location:$('shopLocation').value.trim(),email:$('shopEmail').value.trim()||null,logo_url:$('shopLogoUrl').value.trim()||null,description:$('shopDescription').value.trim()||null,shop_status:'ready',updated_at:new Date().toISOString()};
+ let result;
+ if($('shopForm').dataset.shopId)result=await client.from('seller_shops').update(payload).eq('business_id',business.id).eq('seller_user_id',user.id);
+ else result=await client.from('seller_shops').insert(payload);
+ btn.disabled=false;
+ if(result.error){msg('shopMessage',result.error.message);return}
+ msg('shopMessage','Shop profile saved successfully. It is not publicly listed yet.');$('shopStatus').textContent='Profile saved';$('shopForm').dataset.shopId='saved';
+};
+$('refreshShopsBtn').onclick=loadSellerShops;
 $('businessForm').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;const {data,error}=await client.rpc('create_business',{business_name:$('businessName').value.trim(),business_type_input:$('businessType').value,currency_input:$('businessCurrency').value});button.disabled=false;if(error){msg('businessMessage',error.message);return}msg('businessMessage',t('created'));$('businessForm').reset();await loadBusinesses();const r=await client.from('businesses').select('id,name,business_type,currency').eq('id',data).single();if(r.data)selectBusiness(r.data)};
 $('productForm').onsubmit=async e=>{e.preventDefault();if(!business)return;const btn=e.submitter;btn.disabled=true;const editId=$('productForm').dataset.editId;const payload={business_id:business.id,name:$('productName').value.trim(),sku:$('productSku').value.trim()||null,category:$('productCategory').value.trim()||null,cost_price:Number($('productCost').value),selling_price:Number($('productPrice').value),low_stock_threshold:Number($('productThreshold').value),unit:$('productUnit').value};let result;if(editId)result=await client.from('products').update(payload).eq('id',editId).eq('business_id',business.id);else{payload.quantity=Number($('productQuantity').value);result=await client.from('products').insert(payload)}btn.disabled=false;if(result.error){msg('productMessage',result.error.message);return}$('productQuantity').disabled=false;clearProductForm();msg('productMessage',t('productSaved'));await loadProducts()};
 $('stockForm').onsubmit=async e=>{e.preventDefault();if(!business)return;const btn=e.submitter;btn.disabled=true;const {data,error}=await client.rpc('adjust_product_stock',{product_id_input:$('stockProduct').value,quantity_change_input:Number($('stockAmount').value)*($('stockAction').value==='add'?1:-1),reason_input:$('stockReason').value.trim()||'Manual adjustment'});btn.disabled=false;if(error){msg('stockMessage',error.message);return}$('stockForm').reset();msg('stockMessage',t('stockSaved'));await loadProducts();await loadMovements()};

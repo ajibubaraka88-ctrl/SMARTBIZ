@@ -56,6 +56,9 @@
     <button id="refreshApplicationsBtn" type="button">Refresh applications</button>
     <p id="adminMessage" class="message" role="status"></p>
     <div id="applicationsList">Loading seller applications...</div>
+    <div class="section-heading"><h2>Seller shops</h2><button id="refreshShopsBtn" type="button">Refresh shops</button></div>
+    <p class="muted">Approved sellers' shop profiles. Public listing will be enabled in a later marketplace stage.</p>
+    <div id="adminShopsList">Loading seller shops...</div>
   </section>
 
   <section id="workspacePanel" class="hidden">
@@ -76,7 +79,26 @@
 
     <section id="selectedBusinessPanel" class="card hidden">
       <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><button id="changeWorkspaceBtn" type="button">Change workspace</button></div>
-      <p class="notice">Your business workspace is ready. Add your products and keep your stock records up to date.</p>
+      <p class="notice">Your business workspace is ready. Manage your shop profile, products, stock and sales below.</p>
+      <section id="sellerShopPanel" class="subcard shop-panel">
+        <div class="section-heading"><div><small>STAGE 6</small><h2>My shop profile</h2></div><span id="shopStatus" class="stock-pill">Not set up</span></div>
+        <p class="muted">Set up your shop identity. Your profile is saved privately and is not publicly listed yet.</p>
+        <form id="shopForm">
+          <label for="shopName">Shop name *</label><input id="shopName" required maxlength="120" placeholder="Name customers will recognise">
+          <div class="two-fields">
+            <div><label for="shopCategory">Shop category *</label><select id="shopCategory" required><option value="Retail">Retail</option><option value="Clothing">Clothing</option><option value="Electronics">Electronics</option><option value="Phones & Accessories">Phones & Accessories</option><option value="Food & Groceries">Food & Groceries</option><option value="Furniture">Furniture</option><option value="Beauty & Personal Care">Beauty & Personal Care</option><option value="Services">Services</option><option value="Wholesale">Wholesale</option><option value="Other">Other</option></select></div>
+            <div><label for="shopPhone">Customer contact phone *</label><input id="shopPhone" required maxlength="40" placeholder="e.g. +255..."></div>
+          </div>
+          <label for="shopLocation">Shop location *</label><input id="shopLocation" required maxlength="180" placeholder="Town, area or street">
+          <label for="shopEmail">Public contact email (optional)</label><input id="shopEmail" type="email" maxlength="160" placeholder="shop@example.com">
+          <label for="shopLogoUrl">Logo image URL (optional)</label><input id="shopLogoUrl" type="url" maxlength="500" placeholder="https://...">
+          <label for="shopDescription">About your shop</label><textarea id="shopDescription" rows="4" maxlength="1500" placeholder="Describe what you sell and what makes your shop useful to customers."></textarea>
+          <button class="primary" id="saveShopBtn">Save shop profile</button>
+        </form>
+        <p id="shopMessage" class="message" role="status"></p>
+        <div class="notice compact">Saving your profile does not publish it. SmartBiz will introduce public shop listings in the marketplace stage.</div>
+      </section>
+
       <div class="section-heading"><div><small>STAGE 3</small><h2>Products & inventory</h2></div><button id="refreshProductsBtn" type="button">Refresh</button></div>
       <div class="columns inventory-columns">
         <section class="subcard">
