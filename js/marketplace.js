@@ -20,7 +20,23 @@
  async function buy(id){if(window.SMARTBIZ_ADD_TO_CART){window.SMARTBIZ_ADD_TO_CART(id);return}alert('Shopping cart is loading. Please try again.');}
  $('browseMarketBtn').onclick=open;$('customerBrowseBtn').onclick=open;$('marketRefresh').onclick=load;$('marketSearch').oninput=render;$('marketCategory').onchange=render;$('backFromMarket').onclick=close;
  $('heroSearchForm').onsubmit=e=>{e.preventDefault();setSearch($('heroSearchInput').value)};
- $('categoryTiles').querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{const wanted=b.dataset.category;const match=[...$('marketCategory').options].find(o=>o.value.toLowerCase()===wanted.toLowerCase()||o.text.toLowerCase()===wanted.toLowerCase());if(match){$('marketCategory').value=match.value;render();$('marketProductList').scrollIntoView({behavior:'smooth'})}else{setSearch(wanted)}});
+ $('categoryTiles').querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{
+  const wanted=b.dataset.category.trim().toLowerCase();
+  const aliases={
+   'food & groceries':['food','grocery','groceries'],
+   'phones & electronics':['phone','phones','electronics','electronic'],
+   'fashion & clothing':['fashion','clothing','clothes','apparel'],
+   'home & furniture':['home','furniture','household'],
+   'beauty & personal care':['beauty','personal care','cosmetics'],
+   'automotive':['automotive','auto','car','vehicle','spare parts']
+  };
+  const terms=aliases[wanted]||[wanted];
+  const options=[...$('marketCategory').options].filter(o=>o.value);
+  const match=options.find(o=>terms.some(t=>o.value.trim().toLowerCase()===t||o.text.trim().toLowerCase()===t))
+   ||options.find(o=>terms.some(t=>o.value.toLowerCase().includes(t)||o.text.toLowerCase().includes(t)));
+  $('marketSearch').value='';$('marketCategory').value=match?match.value:'';
+  render();$('marketProductList').scrollIntoView({behavior:'smooth',block:'start'});
+ });
  $('headerAccountBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('loginTab').click();$('email').focus()};
  $('becomeSellerBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('signupTab').click();$('accountType').value='seller';$('fullName').focus()};
  if(location.hash==='#marketplace')open();

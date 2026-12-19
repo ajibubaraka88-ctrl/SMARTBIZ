@@ -21,3 +21,7 @@
 - Sellers can only view/manage orders for their own business.
 - Orders are split by shop so each seller has an independent order to fulfil.
 - Cash on delivery/collection, mobile money and bank transfer are recorded as preferences only. All orders start with payment status `pending`.
+
+
+## Stage 8 product category filter fix
+This update fixes category tiles such as “Food & Groceries” so they map to seller product category values such as FOOD and clear conflicting search text. No database migration or SQL rerun is required. Upload all files in this package to the GitHub repository root, replacing existing files.
