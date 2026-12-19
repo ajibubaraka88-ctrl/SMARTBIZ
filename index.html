@@ -154,11 +154,7 @@
           <form id="productForm">
             <label for="productName">Product name *</label><input id="productName" required maxlength="120">
             <label for="productSku">SKU / product code</label><input id="productSku" maxlength="60">
-            <label for="productImageFile">Upload product photo (from your phone or computer)</label>
-            <input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-            <small class="muted">JPG, PNG, WEBP or GIF · Maximum 5 MB. You can also use an image link below.</small>
-            <div id="productImagePreviewWrap" class="product-image-preview hidden"><img id="productImagePreview" alt="Product photo preview"><button id="clearProductImageBtn" type="button" class="small-button">Clear selected photo</button></div>
-            <label for="productImageUrl">Or paste a product image URL (optional)</label><input id="productImageUrl" type="url" maxlength="500" placeholder="https://...">
+            <label for="productImageUrl">Product image URL (optional)</label><input id="productImageUrl" type="url" maxlength="500" placeholder="https://...">
             <label for="productCategory">Category</label><input id="productCategory" maxlength="80" placeholder="e.g. Drinks, Clothing">
             <div class="two-fields">
               <div><label for="productCost">Cost price</label><input id="productCost" type="number" min="0" step="0.01" value="0" required></div>
