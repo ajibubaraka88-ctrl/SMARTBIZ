@@ -39,3 +39,24 @@ Run the Stage 10 SQL migration before deploying the updated website. Keep the ex
 4. Sellers can read approved reviews and reply. Admins can approve or reject pending reviews.
 
 Ratings are tied to a real order item, preventing unverified purchases from submitting product reviews. The migration does not modify existing order, payment, delivery, messaging, or notification records.
+
+
+## Stage 12 — SmartBiz Intelligence & Business Analytics
+This cumulative package includes the confirmed Stage 11 review visibility/approval fix and adds read-only analytics dashboards.
+
+### Seller business intelligence
+- Revenue combines in-store sales and non-cancelled marketplace orders.
+- Estimated gross profit uses recorded POS item costs and the current product cost for marketplace items. It is explicitly an estimate, not net profit.
+- Daily revenue trend, best-selling products, marketplace order statuses, low-stock/out-of-stock counts, unique and repeat marketplace buyers.
+- Reporting periods: 7, 30, 90 or 365 days.
+
+### SmartBiz admin marketplace intelligence
+- Marketplace revenue and order counts, paid/pending payment counts, customer and seller counts, active published products, pending reviews, order statuses and top shops.
+
+### Installation
+1. In Supabase SQL Editor, run `supabase/stage12_business_intelligence.sql` after the previous migrations.
+2. Extract this ZIP and upload the contents of `SmartBiz_Stage12_Business_Intelligence` to the root of the existing GitHub repository, replacing matching files. Keep the existing `js/config.js` Supabase URL and browser publishable key unchanged.
+3. Commit and wait for Vercel deployment.
+4. Sign in as a seller, open a business workspace and choose **BUSINESS INTELLIGENCE**. Sign in as admin to see **Marketplace intelligence**.
+
+The analytics RPCs are read-only and enforce seller business membership or SmartBiz admin access in the database. No data is fabricated: empty periods show zero/no activity. Gross profit is not net profit; operating expenses, taxes, refunds, delivery costs and settlement fees are not included. Marketplace profit uses current product cost, not a historical cost snapshot. Admin marketplace revenue is order volume, not SmartBiz commission or platform income.

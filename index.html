@@ -14,6 +14,7 @@
   <script defer src="js/stage9_notifications.js"></script>
   <script defer src="js/stage10.js"></script>
   <script defer src="js/stage11.js"></script>
+  <script defer src="js/stage12.js"></script>
 </head>
 <body>
 <header>
@@ -114,6 +115,7 @@
     <div class="section-heading"><h2>Seller shops</h2><button id="refreshShopsBtn" type="button">Refresh shops</button></div>
     <p class="muted">Approved sellers' shop profiles. Public listing will be enabled in a later marketplace stage.</p>
     <div id="adminShopsList">Loading seller shops...</div>
+    <section class="subcard intelligence-card"><div class="section-heading"><div><small>STAGE 12 · BUSINESS INTELLIGENCE</small><h2>Marketplace intelligence</h2></div><button id="adminAnalyticsRefresh" type="button">Refresh analytics</button></div><label for="adminAnalyticsPeriod">Reporting period</label><select id="adminAnalyticsPeriod"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><div id="adminAnalyticsContent" class="analytics-content"><p class="muted">Load marketplace analytics to view current platform performance.</p></div></section>
     <div class="section-heading"><h2>Product review moderation</h2><button id="refreshAdminReviews" type="button">Refresh reviews</button></div><div id="adminReviewModeration" class="review-list">Loading pending reviews...</div><div class="section-heading"><h2>Marketplace orders</h2><button id="refreshAdminOrders" type="button">Refresh orders</button></div><p id="adminOrderMessage" class="message"></p><div id="adminOrders" class="order-list">Loading orders...</div>
   </section>
 
@@ -134,7 +136,7 @@
     </div>
 
     <section id="selectedBusinessPanel" class="card hidden">
-      <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><div class="workspace-actions"><button id="openSellerOrdersFromBusiness" class="primary" type="button">📦 Customer Orders <span id="businessOrderBadge" class="notification-badge hidden">0</span></button><button id="openSellerMessagesFromBusiness" type="button">💬 Messages <span id="businessMessageBadge" class="notification-badge hidden">0</span></button><button id="changeWorkspaceBtn" type="button">Change workspace</button></div></div>
+      <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><div class="workspace-actions"><button id="openSellerOrdersFromBusiness" class="primary" type="button">📦 Customer Orders <span id="businessOrderBadge" class="notification-badge hidden">0</span></button><button id="openSellerMessagesFromBusiness" type="button">💬 Messages <span id="businessMessageBadge" class="notification-badge hidden">0</span></button><button id="smartbizAnalyticsBtn" class="primary" type="button">📊 BUSINESS INTELLIGENCE</button><button id="changeWorkspaceBtn" type="button">Change workspace</button></div></div>
       <p class="notice">Your business workspace is ready. Manage your shop profile, products, stock and sales below.</p>
       <section id="sellerShopPanel" class="subcard shop-panel">
         <div class="section-heading"><div><small>STAGE 6</small><h2>My shop profile</h2></div><span id="shopStatus" class="stock-pill">Not set up</span></div>
@@ -230,6 +232,7 @@
         </section>
       </div>
 
+      <section id="smartbizAnalyticsPanel" class="subcard intelligence-card hidden"><div class="section-heading"><div><small>STAGE 12 · BUSINESS INTELLIGENCE</small><h2>Business performance</h2></div><button id="smartbizAnalyticsRefresh" type="button">Refresh</button></div><label for="smartbizAnalyticsPeriod">Reporting period</label><select id="smartbizAnalyticsPeriod"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><div id="smartbizAnalyticsContent" class="analytics-content"><p class="muted">Your business insights will appear here.</p></div></section>
       <h3 class="history-title">Recent stock movements</h3>
       <div id="movementList" class="movement-list">No stock movements yet.</div>
     </section>

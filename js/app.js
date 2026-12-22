@@ -9,7 +9,7 @@ const words={
 const t=k=>words[lang][k]||k;
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(id,s){$(id).textContent=s}
-function init(){const c=window.SMARTBIZ_CONFIG;if(!c||!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY||c.SUPABASE_URL.includes('PASTE_')||c.SUPABASE_ANON_KEY.includes('PASTE_'))return false;client=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);return true}
+function init(){const c=window.SMARTBIZ_CONFIG;if(!c||!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY||c.SUPABASE_URL.includes('PASTE_')||c.SUPABASE_ANON_KEY.includes('PASTE_'))return false;client=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);window.SMARTBIZ_CLIENT=client;return true}
 function authMode(m){mode=m;$('loginTab').classList.toggle('active',m==='login');$('signupTab').classList.toggle('active',m==='signup');$('authTitle').textContent=t(m==='login'?'welcome':'signupTitle');$('authDescription').textContent=t(m==='login'?'loginDesc':'signupDesc');$('authSubmit').textContent=t(m);$('password').autocomplete=m==='login'?'current-password':'new-password';$('fullNameWrap').classList.toggle('hidden',m==='login');$('accountTypeWrap').classList.toggle('hidden',m==='login')}
 async function workspace(u){
  user=u;
@@ -28,6 +28,7 @@ async function workspace(u){
  if(profile.account_type==='admin'){
    $('adminPanel').classList.remove('hidden');
    await loadSellerApplications();
+   window.SMARTBIZ_LOAD_ADMIN_ANALYTICS?.();
  }else if(profile.account_type==='seller'){
    if(profile.seller_status==='approved'){
      $('workspacePanel').classList.remove('hidden');
@@ -51,7 +52,7 @@ function loginView(){
  $('logoutBtn').classList.add('hidden');
 }
 async function loadBusinesses(){const box=$('businessList');box.textContent=t('loading');const {data,error}=await client.from('business_members').select('business_id,businesses(id,name,business_type,currency)').eq('user_id',user.id);if(error){box.textContent=error.message;return}box.innerHTML='';const rows=(data||[]).filter(x=>x.businesses);if(!rows.length){box.textContent=t('empty');return}rows.forEach(row=>{const b=row.businesses,div=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p'),btn=document.createElement('button');name.textContent=b.name;meta.textContent=b.business_type+' · '+b.currency;btn.textContent=t('open');btn.onclick=()=>selectBusiness(b);div.className='business-row';div.append(name,meta,btn);box.append(div)})}
-async function selectBusiness(b){business=b;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales()}
+async function selectBusiness(b){business=b;window.SMARTBIZ_BUSINESS_CURRENCY=b.currency||'TZS';window.SMARTBIZ_GET_BUSINESS_ID=()=>business?.id||null;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales()}
 function money(v){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
 
 function updateSalePrice(){
