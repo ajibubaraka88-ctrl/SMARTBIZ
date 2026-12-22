@@ -61,3 +61,15 @@ header{position:sticky;top:0;z-index:20;height:72px;box-shadow:0 3px 18px #10233
 
 /* Stage 9 notification badges */
 .notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;margin-left:5px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;line-height:1;font-weight:900;vertical-align:middle;box-shadow:0 0 0 2px #fff}.notification-badge.hidden{display:none!important}
+
+/* Stage 10 — payment and delivery management */
+.stage10-order{margin-top:14px;border:1px solid #dbe3ef;border-radius:14px;padding:16px;background:#fff}
+.stage10-status-grid{display:flex;gap:10px 18px;flex-wrap:wrap;margin:12px 0;font-size:.92rem}
+.stage10-status-grid span{background:#f2f5fa;border-radius:8px;padding:7px 10px}
+.stage10-payment-form,.stage10-delivery-form{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid #dbe3ef;border-radius:12px;background:#f8fafc}
+.stage10-payment-form label,.stage10-delivery-form label{display:grid;gap:5px;font-size:.9rem;font-weight:600}
+.stage10-payment-form input,.stage10-payment-form select,.stage10-delivery-form input,.stage10-delivery-form select{width:100%;min-width:0}
+.stage10-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stage10-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stage10-payment-form small{color:#526174}
+@media(max-width:620px){.stage10-form-grid{grid-template-columns:1fr}.stage10-order{padding:12px}.stage10-status-grid{display:grid;grid-template-columns:1fr 1fr}}

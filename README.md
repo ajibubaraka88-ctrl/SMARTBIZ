@@ -1,16 +1,32 @@
-# SmartBiz Stage 9 Upgrade — Notification Badges
+# SmartBiz — Stage 10: Payments & Delivery
 
-Adds red unread-count badges for messages, new seller orders, and customer order-status responses. Counts refresh automatically about every 8 seconds. Opening a conversation marks incoming messages as read; opening the seller Orders section marks order notifications as read.
+This is the cumulative SmartBiz website package based on the working Stage 9 notification build. It preserves the existing marketplace, seller shops, customer cart/orders, messaging and notification badges, and adds manual payment recording and delivery tracking.
 
-## Supabase
-1. Run `supabase/stage9_notification_badges.sql` once in Supabase SQL Editor, after the original Stage 9 messaging SQL.
-2. Do not rerun Stages 3–9.
+## What is new
+- Checkout payment options: cash on delivery/collection, mobile money, and bank transfer.
+- Customers can submit a mobile-money or bank-transfer provider, transaction/reference number, and optional payer phone against an order.
+- Sellers and SmartBiz admins can manually confirm or reject submitted payment references. Cash-on-delivery orders can be marked paid after collection.
+- Sellers/admins can set a delivery fee and update delivery status, tracking/rider/collection code, and a note for the customer.
+- Customers can view payment, delivery, reference, fee and tracking updates in My Orders.
+- All amounts are shown in TZS in the marketplace order screens, consistent with the existing Stage 8 order interface.
 
-## GitHub and Vercel
-Upload the contents of this folder to the existing SmartBiz repository root, replacing matching files, then commit. Vercel should deploy automatically.
+## Important payment limitation
+This stage does **not** initiate, collect, transfer, or automatically verify money. A customer-submitted reference is only a claim awaiting manual checking against the seller's actual mobile-money/bank account. Do not mark a payment paid until the funds are confirmed. Real M-Pesa, Tigo Pesa, Airtel Money or bank gateway integration requires the relevant merchant accounts, provider approval and secure API credentials in a later stage. Never put secret credentials in browser JavaScript or GitHub.
 
-## Notes
-- Message badges count unread incoming messages for the signed-in user.
-- Seller order badges count new order notifications. Customer order badges count seller order-status updates.
-- Notifications are private to their recipient through Row Level Security.
-- Polling refreshes counts every 8 seconds; no external notification service is required.
+## Installation
+1. Open your SmartBiz Supabase project and go to **SQL Editor**.
+2. Open `supabase/stage10_payments_delivery.sql` from this package, copy all its contents and run it. This migration adds columns and secure database functions; it does not replace your existing Stage 8/9 data.
+3. Extract this ZIP on your computer.
+4. Upload the contents of the `SmartBiz_Stage10_Payments_Delivery` folder to the root of your existing `smartbiz` GitHub repository, replacing files with the same paths. Keep the `css`, `js` and `supabase` folders.
+5. Commit the changes and wait for Vercel to finish deploying.
+6. Sign in with your customer account and test a small order using mobile money or cash on delivery. For a mobile-money test, enter a test reference only; do not send money unless you intend to complete a real transaction. Sign in separately as the seller to verify the reference and update delivery progress.
+
+## Files
+- `index.html` — SmartBiz interface and Stage 10 script inclusion
+- `css/styles.css` — responsive payment/delivery styles
+- `js/` — complete existing Stage 9 app plus Stage 10 functionality
+- `supabase/stage10_payments_delivery.sql` — Stage 10 database migration
+- `supabase/` — existing cumulative SQL migrations for reference; do not rerun older migrations unless needed
+
+## Safety
+Run the Stage 10 SQL migration before deploying the updated website. Keep the existing Supabase browser publishable key configuration in `js/config.js`; never add a Supabase service-role key to the website.
