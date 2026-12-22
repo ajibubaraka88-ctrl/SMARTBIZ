@@ -11,11 +11,12 @@
   <script defer src="js/marketplace.js"></script>
   <script defer src="js/stage8.js"></script>
   <script defer src="js/stage9.js"></script>
+  <script defer src="js/stage9_notifications.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="#">SmartBiz</a>
-  <div class="header-actions"><button id="browseMarketBtn" type="button">Marketplace</button><button id="openCartBtn" type="button">Cart <span id="cartCount">0</span></button><button id="openMessagesBtn" type="button">Messages</button><button id="headerAccountBtn" type="button">Sign in / Join</button><button id="languageBtn" type="button">Kiswahili</button><button id="logoutBtn" class="hidden" type="button">Log out</button></div>
+  <div class="header-actions"><button id="browseMarketBtn" type="button">Marketplace</button><button id="openCartBtn" type="button">Cart <span id="cartCount">0</span></button><button id="openMessagesBtn" type="button">Messages <span id="headerMessageBadge" class="notification-badge hidden" aria-label="Unread messages">0</span></button><button id="headerAccountBtn" type="button">Sign in / Join</button><button id="languageBtn" type="button">Kiswahili</button><button id="logoutBtn" class="hidden" type="button">Log out</button></div>
 </header>
 <main>
   <section id="welcomePanel" class="welcome">
@@ -65,8 +66,8 @@
   <section id="customerPanel" class="card hidden role-panel">
     <small>CUSTOMER ACCOUNT</small><h1>Welcome to SmartBiz</h1>
     <p id="customerWelcome">Your customer account is active.</p>
-    <div class="customer-actions"><button id="customerBrowseBtn" class="primary" type="button">Continue shopping</button><button id="customerCartBtn" type="button">View shopping cart</button><button id="customerMessagesBtn" type="button">My messages</button></div>
-    <h2 class="order-heading">My orders</h2><p id="customerOrderMessage" class="message" role="status"></p><div id="customerOrders" class="order-list">Your orders will appear here.</div>
+    <div class="customer-actions"><button id="customerBrowseBtn" class="primary" type="button">Continue shopping</button><button id="customerCartBtn" type="button">View shopping cart</button><button id="customerMessagesBtn" type="button">My messages <span id="customerMessageBadge" class="notification-badge hidden">0</span></button></div>
+    <h2 class="order-heading">My orders <span id="customerOrderBadge" class="notification-badge hidden">0</span></h2><p id="customerOrderMessage" class="message" role="status"></p><div id="customerOrders" class="order-list">Your orders will appear here.</div>
   </section>
 
   <section id="cartPanel" class="card role-panel hidden">
@@ -114,7 +115,7 @@
 
   <section id="workspacePanel" class="hidden">
     <div id="businessManagement">
-      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerOrdersToggle" class="primary seller-orders-launch" type="button">📦 ORDERS — View customer purchases</button><button id="sellerMessagesToggle" class="seller-orders-launch" type="button">💬 MESSAGES — Talk to customers</button>
+      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerOrdersToggle" class="primary seller-orders-launch" type="button">📦 ORDERS — View customer purchases <span id="sellerOrderBadge" class="notification-badge hidden">0</span></button><button id="sellerMessagesToggle" class="seller-orders-launch" type="button">💬 MESSAGES — Talk to customers <span id="sellerMessageBadge" class="notification-badge hidden">0</span></button>
     <small>YOUR WORKSPACE</small><h1>Your businesses</h1><p>Create or open a business workspace.</p>
     <div class="columns">
       <section class="card"><h2>Create a business</h2>
@@ -129,7 +130,7 @@
     </div>
 
     <section id="selectedBusinessPanel" class="card hidden">
-      <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><div class="workspace-actions"><button id="openSellerOrdersFromBusiness" class="primary" type="button">📦 Customer Orders</button><button id="openSellerMessagesFromBusiness" type="button">💬 Messages</button><button id="changeWorkspaceBtn" type="button">Change workspace</button></div></div>
+      <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><div class="workspace-actions"><button id="openSellerOrdersFromBusiness" class="primary" type="button">📦 Customer Orders <span id="businessOrderBadge" class="notification-badge hidden">0</span></button><button id="openSellerMessagesFromBusiness" type="button">💬 Messages <span id="businessMessageBadge" class="notification-badge hidden">0</span></button><button id="changeWorkspaceBtn" type="button">Change workspace</button></div></div>
       <p class="notice">Your business workspace is ready. Manage your shop profile, products, stock and sales below.</p>
       <section id="sellerShopPanel" class="subcard shop-panel">
         <div class="section-heading"><div><small>STAGE 6</small><h2>My shop profile</h2></div><span id="shopStatus" class="stock-pill">Not set up</span></div>

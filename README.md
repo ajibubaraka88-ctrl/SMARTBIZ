@@ -1,25 +1,16 @@
-# SmartBiz Stage 9 – Buyer–Seller Messaging
+# SmartBiz Stage 9 Upgrade — Notification Badges
 
-This package builds on the tested Stage 8 Seller Orders Fix package. It preserves existing marketplace, cart, checkout, seller product photo upload, customer order history and seller order management features.
+Adds red unread-count badges for messages, new seller orders, and customer order-status responses. Counts refresh automatically about every 8 seconds. Opening a conversation marks incoming messages as read; opening the seller Orders section marks order notifications as read.
 
-## Features
-- Customers can start a private conversation from a published marketplace product using **Message seller**.
-- Customers and sellers can open the Messages area from the header or their account/workspace.
-- Conversation history is stored in Supabase.
-- Both participants can send replies; the conversation list and open thread refresh automatically every 9 seconds.
-- Row Level Security limits conversation and message reads to the customer and members of the relevant seller business.
-- Message bodies are limited to 3,000 characters.
+## Supabase
+1. Run `supabase/stage9_notification_badges.sql` once in Supabase SQL Editor, after the original Stage 9 messaging SQL.
+2. Do not rerun Stages 3–9.
 
-## Installation
-1. Extract this ZIP.
-2. In Supabase → SQL Editor, run only `supabase/stage9_buyer_seller_messaging.sql`. Do not rerun Stages 3–8.
-3. Upload everything inside this folder to the root of the existing GitHub `smartbiz` repository, replacing matching files.
-4. Commit the changes and wait for Vercel to deploy.
-5. Sign in as a customer, open a published product, and choose **Message seller**. Then sign in as the seller and open **Messages** to reply.
+## GitHub and Vercel
+Upload the contents of this folder to the existing SmartBiz repository root, replacing matching files, then commit. Vercel should deploy automatically.
 
 ## Notes
-- A customer must be signed in to start a conversation.
-- Only approved sellers with a ready shop and published products can be contacted from product cards.
-- No external chat service or paid messaging provider is required. Supabase stores the messages.
-- Supabase Realtime publication is enabled when available; the interface also polls for updates every 9 seconds.
-- No payment, delivery or unrelated Stage 8 behaviour is changed.
+- Message badges count unread incoming messages for the signed-in user.
+- Seller order badges count new order notifications. Customer order badges count seller order-status updates.
+- Notifications are private to their recipient through Row Level Security.
+- Polling refreshes counts every 8 seconds; no external notification service is required.
