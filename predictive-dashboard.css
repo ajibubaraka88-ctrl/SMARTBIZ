@@ -1,0 +1,7 @@
+
+/* Stage 12 predictive intelligence layout */
+.predictive-section{margin-top:16px}
+.predictive-section .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.predictive-section h4{margin:8px 0 12px;color:#173b72}
+.predictive-section .analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.predictive-section .analytics-grid{grid-template-columns:1fr}}
