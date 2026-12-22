@@ -13,6 +13,7 @@
   <script defer src="js/stage9.js"></script>
   <script defer src="js/stage9_notifications.js"></script>
   <script defer src="js/stage10.js"></script>
+  <script defer src="js/stage11.js"></script>
 </head>
 <body>
 <header>
@@ -69,6 +70,7 @@
     <p id="customerWelcome">Your customer account is active.</p>
     <div class="customer-actions"><button id="customerBrowseBtn" class="primary" type="button">Continue shopping</button><button id="customerCartBtn" type="button">View shopping cart</button><button id="customerMessagesBtn" type="button">My messages <span id="customerMessageBadge" class="notification-badge hidden">0</span></button></div>
     <h2 class="order-heading">My orders <span id="customerOrderBadge" class="notification-badge hidden">0</span></h2><p id="customerOrderMessage" class="message" role="status"></p><div id="customerOrders" class="order-list">Your orders will appear here.</div>
+    <button id="customerReviewsBtn" type="button" class="secondary-button">⭐ My product reviews</button>
   </section>
 
   <section id="cartPanel" class="card role-panel hidden">
@@ -111,12 +113,13 @@
     <div id="applicationsList">Loading seller applications...</div>
     <div class="section-heading"><h2>Seller shops</h2><button id="refreshShopsBtn" type="button">Refresh shops</button></div>
     <p class="muted">Approved sellers' shop profiles. Public listing will be enabled in a later marketplace stage.</p>
-    <div id="adminShopsList">Loading seller shops...</div><div class="section-heading"><h2>Marketplace orders</h2><button id="refreshAdminOrders" type="button">Refresh orders</button></div><p id="adminOrderMessage" class="message"></p><div id="adminOrders" class="order-list">Loading orders...</div>
+    <div id="adminShopsList">Loading seller shops...</div>
+    <div class="section-heading"><h2>Product review moderation</h2><button id="refreshAdminReviews" type="button">Refresh reviews</button></div><div id="adminReviewModeration" class="review-list">Loading pending reviews...</div><div class="section-heading"><h2>Marketplace orders</h2><button id="refreshAdminOrders" type="button">Refresh orders</button></div><p id="adminOrderMessage" class="message"></p><div id="adminOrders" class="order-list">Loading orders...</div>
   </section>
 
   <section id="workspacePanel" class="hidden">
     <div id="businessManagement">
-      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerOrdersToggle" class="primary seller-orders-launch" type="button">📦 ORDERS — View customer purchases <span id="sellerOrderBadge" class="notification-badge hidden">0</span></button><button id="sellerMessagesToggle" class="seller-orders-launch" type="button">💬 MESSAGES — Talk to customers <span id="sellerMessageBadge" class="notification-badge hidden">0</span></button>
+      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerOrdersToggle" class="primary seller-orders-launch" type="button">📦 ORDERS — View customer purchases <span id="sellerOrderBadge" class="notification-badge hidden">0</span></button><button id="sellerMessagesToggle" class="seller-orders-launch" type="button">💬 MESSAGES — Talk to customers <span id="sellerMessageBadge" class="notification-badge hidden">0</span></button><button id="sellerReviewsBtn" class="seller-orders-launch" type="button">⭐ PRODUCT REVIEWS</button>
     <small>YOUR WORKSPACE</small><h1>Your businesses</h1><p>Create or open a business workspace.</p>
     <div class="columns">
       <section class="card"><h2>Create a business</h2>
@@ -231,6 +234,18 @@
       <div id="movementList" class="movement-list">No stock movements yet.</div>
     </section>
     </div>
+  </section>
+
+  <section id="reviewsPanel" class="card hidden role-panel">
+    <button id="reviewsBack" type="button">← Back</button>
+    <small>SMARTBIZ COMMUNITY</small><h2>Product ratings & reviews</h2>
+    <p class="muted">Share an honest review after your order has been delivered. Reviews from verified buyers are labelled accordingly.</p>
+    <div id="reviewPanelContent"></div>
+  </section>
+  <section id="sellerReviewsPanel" class="card hidden role-panel">
+    <button id="sellerReviewsBack" type="button">← Back to seller workspace</button>
+    <small>SELLER WORKSPACE</small><h2>Customer product reviews</h2>
+    <p class="muted">Read feedback on products from your shop.</p><div id="sellerReviewsList">Loading reviews...</div>
   </section>
 </main>
 <footer>© <span id="year"></span> SmartBiz — Smarter business decisions.</footer>

@@ -73,3 +73,20 @@ header{position:sticky;top:0;z-index:20;height:72px;box-shadow:0 3px 18px #10233
 .stage10-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .stage10-payment-form small{color:#526174}
 @media(max-width:620px){.stage10-form-grid{grid-template-columns:1fr}.stage10-order{padding:12px}.stage10-status-grid{display:grid;grid-template-columns:1fr 1fr}}
+
+
+/* Stage 11 — ratings and reviews */
+.sb-rating-summary{font-size:.88rem;color:#b7791f;font-weight:700;margin:.35rem 0 .65rem}
+.review-product-btn{display:block;width:100%;margin-top:.45rem;border:1px solid #d6dce8;border-radius:9px;padding:.62rem;background:#fff;color:#243b64;font-weight:650;cursor:pointer}
+.review-average,.review-stars{color:#b7791f;font-weight:750}
+.review-list{display:grid;gap:12px;margin:14px 0}
+.review-card,.review-form{border:1px solid #e1e6ef;border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+.review-card p{margin:.5rem 0;line-height:1.5}
+.review-card small{color:#68758a}
+.review-form{display:grid;gap:8px;max-width:680px}
+.review-form input,.review-form textarea,.review-form select,.reply-form textarea{width:100%;padding:10px;border:1px solid #ccd5e2;border-radius:8px;font:inherit}
+.review-form textarea,.reply-form textarea{min-height:90px;resize:vertical}
+.seller-reply{background:#f3f6fb;border-left:3px solid #456b9c;padding:9px 12px;margin-top:10px;border-radius:5px}
+.review-actions{display:flex;gap:8px;margin-top:10px}
+.review-actions button{padding:7px 13px;border:1px solid #cbd5e1;border-radius:7px;background:#f7f9fc;cursor:pointer}
+.reply-form{display:grid;gap:7px;margin-top:10px}

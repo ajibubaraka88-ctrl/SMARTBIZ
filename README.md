@@ -30,3 +30,12 @@ This stage does **not** initiate, collect, transfer, or automatically verify mon
 
 ## Safety
 Run the Stage 10 SQL migration before deploying the updated website. Keep the existing Supabase browser publishable key configuration in `js/config.js`; never add a Supabase service-role key to the website.
+
+
+## Stage 11 — Product Ratings & Reviews
+1. Run `supabase/stage11_product_ratings_reviews.sql` in Supabase SQL Editor after Stage 10.
+2. Upload the extracted package contents to the existing GitHub repository, replacing matching files, then commit and wait for Vercel.
+3. A customer can review a product only after its order is marked Delivered or Completed. Reviews are submitted as Pending and become public after SmartBiz admin approval.
+4. Sellers can read approved reviews and reply. Admins can approve or reject pending reviews.
+
+Ratings are tied to a real order item, preventing unverified purchases from submitting product reviews. The migration does not modify existing order, payment, delivery, messaging, or notification records.
