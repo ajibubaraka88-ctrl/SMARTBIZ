@@ -1,0 +1,17 @@
+/* Stage 20 — collapsible long-form feature panels */
+.s20-collapsible{min-width:0}
+.s20-collapse-heading{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.s20-collapse-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;border:1px solid #d5deeb;background:#fff;color:#17345f;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;min-height:34px;transition:background .18s ease,border-color .18s ease}
+.s20-collapse-toggle:hover{background:#f0f5ff;border-color:#9db7e5}
+.s20-collapse-toggle:focus-visible{outline:3px solid rgba(37,99,235,.28);outline-offset:2px}
+.s20-collapse-chevron{font-size:17px;line-height:12px;font-weight:700}
+.s20-collapse-body{display:block;min-width:0}
+.s20-is-collapsed>.s20-collapse-body{display:none!important}
+@media(max-width:640px){.s20-collapse-heading{align-items:flex-start}.s20-collapse-toggle{padding:6px 9px}.s20-collapse-label{font-size:11px}}
+
+/* Product cards already use native details; give the summary a clear plus/minus toggle. */
+.market-product details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-weight:650;padding:8px 0}
+.market-product details>summary::-webkit-details-marker{display:none}
+.market-product details>summary::after{content:"＋";font-size:17px;font-weight:700;color:#17345f;flex:0 0 auto}
+.market-product details[open]>summary::after{content:"−"}
+.market-product details>summary:focus-visible{outline:3px solid rgba(37,99,235,.25);outline-offset:3px;border-radius:5px}
