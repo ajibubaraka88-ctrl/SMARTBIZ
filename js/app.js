@@ -21,7 +21,7 @@ async function workspace(u){
  $('workspacePanel').classList.add('hidden');
  $('logoutBtn').classList.remove('hidden');
  $('selectedBusinessPanel').classList.add('hidden');
- business=null;
+ business=null; window.SMARTBIZ_ACTIVE_BUSINESS_ID=null; window.SMARTBIZ_GET_BUSINESS_ID=()=>null; $('selectedBusinessPanel').dataset.businessId='';
  const {data:profile,error}=await client.from('profiles').select('id,email,full_name,account_type,seller_status').eq('id',u.id).single();
  if(error||!profile){$('welcomePanel').classList.remove('hidden');msg('authMessage','Your account profile could not be loaded. Check that the Stage 5 SQL migration completed.');return}
  window.SMARTBIZ_PROFILE=profile;
@@ -52,7 +52,7 @@ function loginView(){
  $('logoutBtn').classList.add('hidden');
 }
 async function loadBusinesses(){const box=$('businessList');box.textContent=t('loading');const {data,error}=await client.from('business_members').select('business_id,businesses(id,name,business_type,currency)').eq('user_id',user.id);if(error){box.textContent=error.message;return}box.innerHTML='';const rows=(data||[]).filter(x=>x.businesses);if(!rows.length){box.textContent=t('empty');return}rows.forEach(row=>{const b=row.businesses,div=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p'),btn=document.createElement('button');name.textContent=b.name;meta.textContent=b.business_type+' · '+b.currency;btn.textContent=t('open');btn.onclick=()=>selectBusiness(b);div.className='business-row';div.append(name,meta,btn);box.append(div)})}
-async function selectBusiness(b){business=b;window.SMARTBIZ_BUSINESS_CURRENCY=b.currency||'TZS';window.SMARTBIZ_GET_BUSINESS_ID=()=>business?.id||null;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales()}
+async function selectBusiness(b){business=b;window.SMARTBIZ_ACTIVE_BUSINESS_ID=b.id;window.SMARTBIZ_BUSINESS_CURRENCY=b.currency||'TZS';window.SMARTBIZ_GET_BUSINESS_ID=()=>window.SMARTBIZ_ACTIVE_BUSINESS_ID||null;$('selectedBusinessPanel').dataset.businessId=b.id;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales()}
 function money(v){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
 
 function updateSalePrice(){
@@ -221,7 +221,7 @@ $('saleForm').onsubmit=async e=>{
 };
 $('refreshSalesBtn').onclick=loadSales;
 
-$('productSearch').oninput=renderProducts;$('refreshProductsBtn').onclick=async()=>{await loadProducts();await loadMovements();await loadSales()};$('changeWorkspaceBtn').onclick=()=>{$('selectedBusinessPanel').classList.add('hidden');business=null;window.scrollTo({top:0,behavior:'smooth'})};
+$('productSearch').oninput=renderProducts;$('refreshProductsBtn').onclick=async()=>{await loadProducts();await loadMovements();await loadSales()};$('changeWorkspaceBtn').onclick=()=>{$('selectedBusinessPanel').classList.add('hidden');business=null;window.SMARTBIZ_ACTIVE_BUSINESS_ID=null;window.SMARTBIZ_GET_BUSINESS_ID=()=>null;$('selectedBusinessPanel').dataset.businessId='';window.scrollTo({top:0,behavior:'smooth'})};
 $('logoutBtn').onclick=async()=>{await client.auth.signOut();loginView()};$('languageBtn').onclick=()=>{lang=lang==='en'?'sw':'en';$('languageBtn').textContent=lang==='en'?'Kiswahili':'English';authMode(mode);if(user)loadBusinesses()};
 $('year').textContent=new Date().getFullYear();authMode(mode);if(init()){client.auth.getSession().then(({data})=>{if(data.session)workspace(data.session.user)});client.auth.onAuthStateChange((event,session)=>{if(session)workspace(session.user);else if(user)loginView()})}
 })();
