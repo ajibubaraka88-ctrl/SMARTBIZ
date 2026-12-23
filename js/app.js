@@ -22,14 +22,20 @@ async function workspace(u){
  $('logoutBtn').classList.remove('hidden');
  $('selectedBusinessPanel').classList.add('hidden');
  business=null; window.SMARTBIZ_ACTIVE_BUSINESS_ID=null; window.SMARTBIZ_GET_BUSINESS_ID=()=>null; $('selectedBusinessPanel').dataset.businessId='';
- const {data:profile,error}=await client.from('profiles').select('id,email,full_name,account_type,seller_status').eq('id',u.id).single();
+ const {data:profile,error}=await client.from('profiles').select('id,email,full_name,account_type,seller_status,is_suspended').eq('id',u.id).single();
  if(error||!profile){$('welcomePanel').classList.remove('hidden');msg('authMessage','Your account profile could not be loaded. Check that the Stage 5 SQL migration completed.');return}
  window.SMARTBIZ_PROFILE=profile;
+ if(profile.is_suspended){
+   await client.auth.signOut();
+   $('welcomePanel').classList.remove('hidden');
+   $('logoutBtn').classList.add('hidden');
+   msg('authMessage','This SmartBiz account is currently suspended. Please contact SmartBiz support or an administrator.');
+   return;
+ }
  if(profile.account_type==='admin'){
    $('adminPanel').classList.remove('hidden');
    await loadSellerApplications();
    window.SMARTBIZ_LOAD_ADMIN_ANALYTICS?.();
-   window.dispatchEvent(new CustomEvent('smartbiz:admin-ready'));
    window.dispatchEvent(new CustomEvent('smartbiz:admin-ready'));
  }else if(profile.account_type==='seller'){
    if(profile.seller_status==='approved'){
