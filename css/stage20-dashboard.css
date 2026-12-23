@@ -14,3 +14,11 @@
 .s20-seller-group[data-group="overview"]>.notice{margin-top:12px}
 @media(max-width:900px){.s20-layout{grid-template-columns:1fr;gap:13px}.s20-sidebar{position:relative;top:auto;min-height:0;padding:12px;border-radius:14px}.s20-brand{padding-bottom:9px}.s20-nav{display:flex;overflow-x:auto;padding-bottom:3px}.s20-nav-item{white-space:nowrap;flex:0 0 auto}.s20-side-foot{display:none}.s20-topbar h1{font-size:21px}.s20-secure{display:none}}
 @media(max-width:560px){.s20-topbar{align-items:flex-start}.s20-tab{padding:9px 10px;font-size:11px}.s20-seller-tabs{gap:4px;padding:6px}}
+
+/* Stage 20 navigation and password controls */
+.s20-password-wrap{display:flex;align-items:center;position:relative;width:100%}
+.s20-password-wrap input{width:100%;padding-right:3.1rem!important}
+.s20-password-eye{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#18345b;font-size:1.15rem;min-width:2.2rem;min-height:2.2rem;cursor:pointer;border-radius:8px}
+.s20-password-eye:hover,.s20-password-eye.is-visible{background:#eaf0ff}
+.s20-return-dashboard{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 1rem;padding:.65rem 1rem;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#17365d;font-weight:650;cursor:pointer}
+.s20-return-dashboard:hover{background:#edf3ff}

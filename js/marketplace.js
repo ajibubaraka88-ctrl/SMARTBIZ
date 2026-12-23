@@ -3,7 +3,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function init(){const c=window.SMARTBIZ_CONFIG;if(!c?.SUPABASE_URL||!c?.SUPABASE_ANON_KEY)return false;db=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);return true}
  function open(){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('marketplacePanel').classList.remove('hidden');load();window.scrollTo({top:0,behavior:'smooth'})}
- function close(){ $('marketplacePanel').classList.add('hidden');const profile=window.SMARTBIZ_PROFILE;if(profile?.account_type==='customer')$('customerPanel').classList.remove('hidden');else $('welcomePanel').classList.remove('hidden') }
+ function close(){ $('marketplacePanel').classList.add('hidden');const profile=window.SMARTBIZ_PROFILE;if(profile?.account_type==='customer')$('customerPanel').classList.remove('hidden');else if(profile?.account_type==='admin')$('adminPanel').classList.remove('hidden');else if(profile?.account_type==='seller'&&profile?.seller_status==='approved')$('workspacePanel').classList.remove('hidden');else if(profile?.account_type==='seller')$('sellerPanel').classList.remove('hidden');else $('marketplacePanel').classList.remove('hidden') }
  function setSearch(q){$('marketSearch').value=q;$('marketCategory').value='';render();$('marketProductList').scrollIntoView({behavior:'smooth',block:'start'})}
  async function load(){const box=$('marketProductList');box.innerHTML='';$('emptyMarketNote').classList.add('hidden');$('marketMessage').textContent='Loading products...';if(!db&&!init()){$('marketMessage').textContent='Marketplace configuration is missing.';return}
   const {data,error}=await db.from('products').select('id,business_id,name,category,description,image_url,selling_price,quantity,unit').eq('is_active',true).eq('is_published',true).order('created_at',{ascending:false}).limit(200);
@@ -69,7 +69,7 @@
   render();$('marketProductList').scrollIntoView({behavior:'smooth',block:'start'});
  });
  window.addEventListener('smartbiz:auth-changed',refreshWishlist);
- $('headerAccountBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('loginTab').click();$('email').focus()};
+ $('headerAccountBtn').onclick=()=>{const p=window.SMARTBIZ_PROFILE;if(p){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));const target=p.account_type==='customer'?'customerPanel':p.account_type==='admin'?'adminPanel':p.account_type==='seller'?(p.seller_status==='approved'?'workspacePanel':'sellerPanel'):'welcomePanel';$(target)?.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});return}document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('loginTab').click();$('email').focus()};
  $('becomeSellerBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('signupTab').click();$('accountType').value='seller';$('fullName').focus()};
  if(location.hash==='#marketplace')open();
 })();

@@ -25,6 +25,7 @@ async function workspace(u){
  const {data:profile,error}=await client.from('profiles').select('id,email,full_name,account_type,seller_status,is_suspended').eq('id',u.id).single();
  if(error||!profile){$('welcomePanel').classList.remove('hidden');msg('authMessage','Your account profile could not be loaded. Check that the Stage 5 SQL migration completed.');return}
  window.SMARTBIZ_PROFILE=profile;
+ $('headerAccountBtn').textContent='My dashboard';
  if(profile.is_suspended){
    await client.auth.signOut();
    $('welcomePanel').classList.remove('hidden');
@@ -50,13 +51,19 @@ async function workspace(u){
    }
  }else{
    $('customerPanel').classList.remove('hidden');
-   $('customerWelcome').textContent=`Welcome${profile.full_name?' '+profile.full_name:''}. Your customer account is active. The marketplace shopping features are coming in the next stages.`;
+   $('customerWelcome').textContent=`Welcome${profile.full_name?' '+profile.full_name:''}. Your customer account is active.`;
  }
+ // A fresh visit or deployment always opens the public marketplace, never a remembered private workspace.
+ ['customerPanel','sellerPanel','adminPanel','workspacePanel'].forEach(id=>$(id)?.classList.add('hidden'));
+ $('marketplacePanel')?.classList.remove('hidden');
+ window.dispatchEvent(new CustomEvent('smartbiz:public-home-ready'));
 }
 function loginView(){
  user=null;business=null;window.SMARTBIZ_PROFILE=null;
+ $('headerAccountBtn').textContent='Sign in / Join';
  ['workspacePanel','customerPanel','sellerPanel','adminPanel'].forEach(id=>$(id).classList.add('hidden'));
- $('welcomePanel').classList.remove('hidden');
+ $('welcomePanel').classList.add('hidden');
+ $('marketplacePanel')?.classList.remove('hidden');
  $('logoutBtn').classList.add('hidden');
 }
 async function loadBusinesses(){const box=$('businessList');box.textContent=t('loading');const {data,error}=await client.from('business_members').select('business_id,businesses(id,name,business_type,currency)').eq('user_id',user.id);if(error){box.textContent=error.message;return}box.innerHTML='';const rows=(data||[]).filter(x=>x.businesses);if(!rows.length){box.textContent=t('empty');return}rows.forEach(row=>{const b=row.businesses,div=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p'),btn=document.createElement('button');name.textContent=b.name;meta.textContent=b.business_type+' · '+b.currency;btn.textContent=t('open');btn.onclick=()=>selectBusiness(b);div.className='business-row';div.append(name,meta,btn);box.append(div)})}
