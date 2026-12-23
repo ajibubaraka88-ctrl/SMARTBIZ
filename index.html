@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/stage13.css">
   <link rel="stylesheet" href="css/predictive-dashboard.css">
+  <link rel="stylesheet" href="css/stage14.css">
+  <link rel="stylesheet" href="css/stage14.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
   <script defer src="js/app.js"></script>
@@ -17,6 +19,8 @@
   <script defer src="js/stage10.js"></script>
   <script defer src="js/stage11.js"></script>
   <script defer src="js/stage12.js"></script>
+  <script defer src="js/stage14.js"></script>
+  <script defer src="js/stage14.js"></script>
 </head>
 <body>
 <header>
@@ -124,6 +128,8 @@
     <div id="adminShopsList">Loading seller shops...</div>
     <section class="subcard intelligence-card"><div class="section-heading"><div><small>STAGE 12 · BUSINESS INTELLIGENCE</small><h2>Marketplace intelligence</h2></div><button id="adminAnalyticsRefresh" type="button">Refresh analytics</button></div><label for="adminAnalyticsPeriod">Reporting period</label><select id="adminAnalyticsPeriod"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><div id="adminAnalyticsContent" class="analytics-content"><p class="muted">Load marketplace analytics to view current platform performance.</p></div></section>
     <div class="section-heading"><h2>Product review moderation</h2><button id="refreshAdminReviews" type="button">Refresh reviews</button></div><div id="adminReviewModeration" class="review-list">Loading pending reviews...</div><div class="section-heading"><h2>Marketplace orders</h2><button id="refreshAdminOrders" type="button">Refresh orders</button></div><p id="adminOrderMessage" class="message"></p><div id="adminOrders" class="order-list">Loading orders...</div>
+    <section class="subcard stage14-panel"><div class="section-heading"><div><small>STAGE 14 · MARKETPLACE OVERSIGHT</small><h2>Seller promotions</h2></div><button id="stage14RefreshAdmin" type="button">Refresh promotions</button></div><p id="stage14AdminMessage" class="message"></p><div id="stage14AdminPromotions" class="stage14-promotion-list">Loading promotions...</div></section>
+    <section class="subcard stage14-panel"><div class="section-heading"><div><small>STAGE 14 · MARKETPLACE OVERSIGHT</small><h2>Seller promotions</h2></div><button id="stage14RefreshAdmin" type="button">Refresh promotions</button></div><p id="stage14AdminMessage" class="message"></p><div id="stage14AdminPromotions" class="stage14-promotion-list">Loading promotions...</div></section>
   </section>
 
   <section id="workspacePanel" class="hidden">
@@ -145,6 +151,28 @@
     <section id="selectedBusinessPanel" class="card hidden">
       <div class="workspace-heading"><div><small>SELECTED WORKSPACE</small><h2 id="selectedBusinessName"></h2><p id="selectedBusinessDetails"></p></div><div class="workspace-actions"><button id="openSellerOrdersFromBusiness" class="primary" type="button">📦 Customer Orders <span id="businessOrderBadge" class="notification-badge hidden">0</span></button><button id="openSellerMessagesFromBusiness" type="button">💬 Messages <span id="businessMessageBadge" class="notification-badge hidden">0</span></button><button id="smartbizAnalyticsBtn" class="primary" type="button">📊 BUSINESS INTELLIGENCE</button><button id="changeWorkspaceBtn" type="button">Change workspace</button></div></div>
       <p class="notice">Your business workspace is ready. Manage your shop profile, products, stock and sales below.</p>
+      <section id="stage14SellerPanel" class="subcard stage14-panel">
+        <div class="section-heading"><div><small>STAGE 14 · SELLER GROWTH</small><h2>Discount campaigns</h2></div><span class="stock-pill">Promote your products</span></div>
+        <p class="muted">Create time-limited discounts. Active promotions appear in the public marketplace. The checkout calculates the valid discount automatically.</p>
+        <form id="stage14PromotionForm" class="stage14-form">
+          <label for="stage14Product">Product *</label><select id="stage14Product" required><option value="">Loading your products...</option></select>
+          <div class="two-fields"><div><label for="stage14DiscountType">Discount type</label><select id="stage14DiscountType"><option value="percent">Percentage (%)</option><option value="fixed">Fixed amount (TZS)</option></select></div><div><label for="stage14DiscountValue">Discount value *</label><input id="stage14DiscountValue" type="number" min="0.01" step="0.01" required></div></div>
+          <div class="two-fields"><div><label for="stage14Starts">Starts *</label><input id="stage14Starts" type="datetime-local" required></div><div><label for="stage14Ends">Ends *</label><input id="stage14Ends" type="datetime-local" required></div></div>
+          <button class="primary" id="stage14CreateBtn">Create promotion</button>
+        </form><p id="stage14SellerMessage" class="message" role="status"></p>
+        <div class="section-heading"><h3>Your promotions</h3><button id="stage14RefreshSeller" type="button">Refresh</button></div><div id="stage14SellerPromotions" class="stage14-promotion-list">Loading promotions...</div>
+      </section>
+      <section id="stage14SellerPanel" class="subcard stage14-panel">
+        <div class="section-heading"><div><small>STAGE 14 · SELLER GROWTH</small><h2>Discount campaigns</h2></div><span class="stock-pill">Promote your products</span></div>
+        <p class="muted">Create time-limited discounts. Active promotions appear in the public marketplace. The checkout calculates the valid discount automatically.</p>
+        <form id="stage14PromotionForm" class="stage14-form">
+          <label for="stage14Product">Product *</label><select id="stage14Product" required><option value="">Loading your products...</option></select>
+          <div class="two-fields"><div><label for="stage14DiscountType">Discount type</label><select id="stage14DiscountType"><option value="percent">Percentage (%)</option><option value="fixed">Fixed amount (TZS)</option></select></div><div><label for="stage14DiscountValue">Discount value *</label><input id="stage14DiscountValue" type="number" min="0.01" step="0.01" required></div></div>
+          <div class="two-fields"><div><label for="stage14Starts">Starts *</label><input id="stage14Starts" type="datetime-local" required></div><div><label for="stage14Ends">Ends *</label><input id="stage14Ends" type="datetime-local" required></div></div>
+          <button class="primary" id="stage14CreateBtn">Create promotion</button>
+        </form><p id="stage14SellerMessage" class="message" role="status"></p>
+        <div class="section-heading"><h3>Your promotions</h3><button id="stage14RefreshSeller" type="button">Refresh</button></div><div id="stage14SellerPromotions" class="stage14-promotion-list">Loading promotions...</div>
+      </section>
       <section id="sellerShopPanel" class="subcard shop-panel">
         <div class="section-heading"><div><small>STAGE 6</small><h2>My shop profile</h2></div><span id="shopStatus" class="stock-pill">Not set up</span></div>
         <p class="muted">Set up your shop identity. Your profile is saved privately and is not publicly listed yet.</p>

@@ -29,6 +29,8 @@ async function workspace(u){
    $('adminPanel').classList.remove('hidden');
    await loadSellerApplications();
    window.SMARTBIZ_LOAD_ADMIN_ANALYTICS?.();
+   window.dispatchEvent(new CustomEvent('smartbiz:admin-ready'));
+   window.dispatchEvent(new CustomEvent('smartbiz:admin-ready'));
  }else if(profile.account_type==='seller'){
    if(profile.seller_status==='approved'){
      $('workspacePanel').classList.remove('hidden');
@@ -52,7 +54,7 @@ function loginView(){
  $('logoutBtn').classList.add('hidden');
 }
 async function loadBusinesses(){const box=$('businessList');box.textContent=t('loading');const {data,error}=await client.from('business_members').select('business_id,businesses(id,name,business_type,currency)').eq('user_id',user.id);if(error){box.textContent=error.message;return}box.innerHTML='';const rows=(data||[]).filter(x=>x.businesses);if(!rows.length){box.textContent=t('empty');return}rows.forEach(row=>{const b=row.businesses,div=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p'),btn=document.createElement('button');name.textContent=b.name;meta.textContent=b.business_type+' · '+b.currency;btn.textContent=t('open');btn.onclick=()=>selectBusiness(b);div.className='business-row';div.append(name,meta,btn);box.append(div)})}
-async function selectBusiness(b){business=b;window.SMARTBIZ_ACTIVE_BUSINESS_ID=b.id;window.SMARTBIZ_BUSINESS_CURRENCY=b.currency||'TZS';window.SMARTBIZ_GET_BUSINESS_ID=()=>window.SMARTBIZ_ACTIVE_BUSINESS_ID||null;$('selectedBusinessPanel').dataset.businessId=b.id;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales()}
+async function selectBusiness(b){business=b;window.SMARTBIZ_ACTIVE_BUSINESS_ID=b.id;window.SMARTBIZ_BUSINESS_CURRENCY=b.currency||'TZS';window.SMARTBIZ_GET_BUSINESS_ID=()=>window.SMARTBIZ_ACTIVE_BUSINESS_ID||null;$('selectedBusinessPanel').dataset.businessId=b.id;$('selectedBusinessPanel').classList.remove('hidden');$('selectedBusinessName').textContent=b.name;$('selectedBusinessDetails').textContent=b.business_type+' · '+b.currency;$('selectedBusinessPanel').scrollIntoView({behavior:'smooth'});await loadShopProfile();await loadProducts();await loadMovements();await loadSales();window.dispatchEvent(new CustomEvent('smartbiz:business-selected',{detail:{businessId:b.id}}))}
 function money(v){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
 
 function updateSalePrice(){
