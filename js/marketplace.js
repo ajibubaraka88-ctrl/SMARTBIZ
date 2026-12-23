@@ -13,14 +13,37 @@
   const map=new Map((shops.data||[]).map(x=>[x.business_id,x]));all=data.filter(x=>map.has(x.business_id)).map(x=>({...x,shop:map.get(x.business_id)}));window.SMARTBIZ_MARKET_PRODUCTS=all;
   const cats=[...new Set(all.map(x=>x.category||x.shop.category).filter(Boolean))].sort();$('marketCategory').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('marketMessage').textContent=`${all.length} product${all.length===1?'':'s'} from approved SmartBiz shops`;render();
  }
- function render(){const q=$('marketSearch').value.trim().toLowerCase(),cat=$('marketCategory').value;const rows=all.filter(p=>(!cat||(p.category||p.shop.category)===cat)&&[p.name,p.category,p.shop.shop_name,p.shop.location].join(' ').toLowerCase().includes(q));const box=$('marketProductList');if(!rows.length){box.innerHTML=all.length?'<div class="market-empty">No products match your search. Try another keyword or category.</div>':'';return}
-  box.innerHTML=rows.map(p=>`<article class="market-product">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:'<div class="market-no-image">Photo coming soon</div>'}<div class="market-product-body"><span class="market-category">${esc(p.category||p.shop.category||'General')}</span><h3>${esc(p.name)}</h3><strong class="market-price">TZS ${Number(p.selling_price).toLocaleString()}</strong><div class="sb-rating-summary" data-rating-product="${p.id}">☆ No reviews yet</div><p class="muted">${Number(p.quantity)>0?`${Number(p.quantity)} ${esc(p.unit||'piece')} available`:'Currently out of stock'}</p><div class="market-shop"><b>${esc(p.shop.shop_name)}</b><small>${esc(p.shop.location)}</small></div><details><summary>Product details</summary><p>${esc(p.description||'No additional product description.')}</p><p>Contact shop: ${esc(p.shop.phone)}</p></details><button class="buy-product" data-buy="${p.id}" ${Number(p.quantity)<=0?'disabled':''}>${Number(p.quantity)>0?'Add to cart':'Out of stock'}</button><button class="message-seller-btn" data-message="${p.id}" type="button">Message seller</button><button class="review-product-btn" data-review-product="${p.id}" type="button">⭐ Ratings & reviews</button></div></article>`).join('');
+
+ async function wishlistRows(){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user)return [];
+  const {data,error}=await db.from('smartbiz_wishlist').select('id,product_id,created_at,products(id,business_id,name,category,description,image_url,selling_price,quantity,unit)').order('created_at',{ascending:false});
+  if(error){$('wishlistMessage').textContent=error.message;return []}
+  return (data||[]).filter(x=>x.products).map(x=>({...x.products,wishlist_id:x.id}));
+ }
+ async function refreshWishlist(){
+  const rows=await wishlistRows();$('wishlistCount').textContent=rows.length;
+  $('wishlistProducts').innerHTML=rows.length?rows.map(p=>`<div class="wishlist-row"><span>${esc(p.name)} · TZS ${Number(p.selling_price).toLocaleString()}</span><button data-wish-remove="${p.id}" type="button">Remove</button><button data-wish-buy="${p.id}" type="button" ${Number(p.quantity)<=0?'disabled':''}>Add to cart</button></div>`).join(''):'<p class="muted">You have not saved any products yet.</p>';
+  $('wishlistProducts').querySelectorAll('[data-wish-remove]').forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wishRemove));
+  $('wishlistProducts').querySelectorAll('[data-wish-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.wishBuy));
+ }
+ async function toggleWishlist(id){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user){alert('Please sign in or create a customer account to save products.');return}
+  const {data:existing,error}=await db.from('smartbiz_wishlist').select('id').eq('product_id',id).maybeSingle();
+  if(error){alert(error.message);return}
+  if(existing){const r=await db.from('smartbiz_wishlist').delete().eq('id',existing.id);if(r.error)alert(r.error.message)}
+  else {const r=await db.from('smartbiz_wishlist').insert({user_id:user.id,product_id:id});if(r.error)alert(r.error.message)}
+  await refreshWishlist();render();
+ }
+ async function render(){const q=$('marketSearch').value.trim().toLowerCase(),cat=$('marketCategory').value,min=Number($('marketMinPrice')?.value||0),max=Number($('marketMaxPrice')?.value||0);let rows=all.filter(p=>(!cat||(p.category||p.shop.category)===cat)&&Number(p.selling_price)>=min&&(!max||Number(p.selling_price)<=max)&&[p.name,p.category,p.shop.shop_name,p.shop.location].join(' ').toLowerCase().includes(q));const sort=$('marketSort')?.value||'newest';if(sort==='price_asc')rows.sort((a,b)=>a.selling_price-b.selling_price);if(sort==='price_desc')rows.sort((a,b)=>b.selling_price-a.selling_price);if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name));const {data:{user}}=await db.auth.getUser();let saved=new Set();if(user){const w=await db.from('smartbiz_wishlist').select('product_id');if(!w.error)saved=new Set((w.data||[]).map(x=>x.product_id));}const box=$('marketProductList');if(!rows.length){box.innerHTML=all.length?'<div class="market-empty">No products match your search. Try another keyword or category.</div>':'';return}
+  box.innerHTML=rows.map(p=>`<article class="market-product">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:'<div class="market-no-image">Photo coming soon</div>'}<div class="market-product-body"><span class="market-category">${esc(p.category||p.shop.category||'General')}</span><h3>${esc(p.name)}</h3><strong class="market-price">TZS ${Number(p.selling_price).toLocaleString()}</strong><div class="sb-rating-summary" data-rating-product="${p.id}">☆ No reviews yet</div><p class="muted">${Number(p.quantity)>0?`${Number(p.quantity)} ${esc(p.unit||'piece')} available`:'Currently out of stock'}</p><div class="market-shop"><b>${esc(p.shop.shop_name)}</b><small>${esc(p.shop.location)}</small></div><details><summary>Product details</summary><p>${esc(p.description||'No additional product description.')}</p><p>Contact shop: ${esc(p.shop.phone)}</p></details><button class="buy-product" data-buy="${p.id}" ${Number(p.quantity)<=0?'disabled':''}>${Number(p.quantity)>0?'Add to cart':'Out of stock'}</button><button class="wishlist-toggle" data-wishlist="${p.id}" type="button">${saved.has(p.id)?'♥ Saved':'♡ Save'}</button><button class="message-seller-btn" data-message="${p.id}" type="button">Message seller</button><button class="review-product-btn" data-review-product="${p.id}" type="button">⭐ Ratings & reviews</button></div></article>`).join('');
   box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
-  box.querySelectorAll('[data-message]').forEach(b=>b.onclick=()=>window.SMARTBIZ_MESSAGE_SELLER?.(b.dataset.message));
+  box.querySelectorAll('[data-wishlist]').forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wishlist));\n  box.querySelectorAll('[data-message]').forEach(b=>b.onclick=()=>window.SMARTBIZ_MESSAGE_SELLER?.(b.dataset.message));
   window.SMARTBIZ_REFRESH_REVIEW_SUMMARIES?.();
  }
  async function buy(id){if(window.SMARTBIZ_ADD_TO_CART){window.SMARTBIZ_ADD_TO_CART(id);return}alert('Shopping cart is loading. Please try again.');}
- $('browseMarketBtn').onclick=open;$('customerBrowseBtn').onclick=open;$('marketRefresh').onclick=load;$('marketSearch').oninput=render;$('marketCategory').onchange=render;$('backFromMarket').onclick=close;
+ $('browseMarketBtn').onclick=open;$('customerBrowseBtn').onclick=open;$('marketRefresh').onclick=load;$('marketSearch').oninput=render;$('marketCategory').onchange=render;$('marketMinPrice').oninput=render;$('marketMaxPrice').oninput=render;$('marketSort').onchange=render;$('openWishlistBtn').onclick=async()=>{ $('wishlistPanel').classList.toggle('hidden');await refreshWishlist();};$('backFromMarket').onclick=close;
  $('heroSearchForm').onsubmit=e=>{e.preventDefault();setSearch($('heroSearchInput').value)};
  $('categoryTiles').querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{
   const wanted=b.dataset.category.trim().toLowerCase();
@@ -39,7 +62,7 @@
   $('marketSearch').value='';$('marketCategory').value=match?match.value:'';
   render();$('marketProductList').scrollIntoView({behavior:'smooth',block:'start'});
  });
- $('headerAccountBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('loginTab').click();$('email').focus()};
+ window.addEventListener('smartbiz:auth-changed',refreshWishlist);\n $('headerAccountBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('loginTab').click();$('email').focus()};
  $('becomeSellerBtn').onclick=()=>{document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('welcomePanel').classList.remove('hidden');$('signupTab').click();$('accountType').value='seller';$('fullName').focus()};
  if(location.hash==='#marketplace')open();
 })();

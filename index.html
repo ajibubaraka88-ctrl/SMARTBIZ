@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SmartBiz</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="css/stage13.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
   <script defer src="js/app.js"></script>
@@ -57,7 +57,12 @@
       </div>
     </section>
     <section class="market-section products-section"><div class="section-title"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Featured products</h2><p>Discover what's available from approved shops.</p></div><button id="marketRefresh" type="button">Refresh products ↻</button></div>
-      <div class="market-search-row"><input id="marketSearch" type="search" placeholder="Search products or shops"><select id="marketCategory" aria-label="Filter by category"><option value="">All categories</option></select></div>
+      <div class="market-search-row"><input id="marketSearch" type="search" placeholder="Search products or shops"><select id="marketCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+      <input id="marketMinPrice" type="number" min="0" placeholder="Min TZS" aria-label="Minimum price">
+      <input id="marketMaxPrice" type="number" min="0" placeholder="Max TZS" aria-label="Maximum price">
+      <select id="marketSort" aria-label="Sort products"><option value="newest">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="name">Product name</option></select>
+      <button id="openWishlistBtn" type="button">♡ My wishlist <span id="wishlistCount">0</span></button></div>
+    <div id="wishlistPanel" class="wishlist-panel hidden"><h3>My saved products</h3><p id="wishlistMessage" class="muted"></p><div id="wishlistProducts"></div></div>
       <p id="marketMessage" class="message" role="status">Loading marketplace...</p><div id="marketProductList" class="market-grid"></div>
       <div id="emptyMarketNote" class="empty-market-note hidden"><b>Our marketplace is getting ready!</b><span>Category inspiration is here. Product listings will appear as approved sellers publish their products.</span></div>
     </section>
@@ -121,7 +126,7 @@
 
   <section id="workspacePanel" class="hidden">
     <div id="businessManagement">
-      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerIntelligenceLaunch" class="primary seller-orders-launch" type="button">📊 BUSINESS INTELLIGENCE — View your business insights</button><button id="sellerOrdersToggle" class="primary seller-orders-launch" type="button">📦 ORDERS — View customer purchases <span id="sellerOrderBadge" class="notification-badge hidden">0</span></button><button id="sellerMessagesToggle" class="seller-orders-launch" type="button">💬 MESSAGES — Talk to customers <span id="sellerMessageBadge" class="notification-badge hidden">0</span></button><button id="sellerReviewsBtn" class="seller-orders-launch" type="button">⭐ PRODUCT REVIEWS</button>
+      <p id="sellerWorkspaceNotice" class="notice">Your business management workspace.</p><button id="sellerOrdersToggle" class="primary seller-orders-launch" type="button">📦 ORDERS — View customer purchases <span id="sellerOrderBadge" class="notification-badge hidden">0</span></button><button id="sellerMessagesToggle" class="seller-orders-launch" type="button">💬 MESSAGES — Talk to customers <span id="sellerMessageBadge" class="notification-badge hidden">0</span></button><button id="sellerReviewsBtn" class="seller-orders-launch" type="button">⭐ PRODUCT REVIEWS</button>
     <small>YOUR WORKSPACE</small><h1>Your businesses</h1><p>Create or open a business workspace.</p>
     <div class="columns">
       <section class="card"><h2>Create a business</h2>

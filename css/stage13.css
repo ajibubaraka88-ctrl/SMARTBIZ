@@ -1,0 +1,8 @@
+
+.marketplace-home .market-search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.marketplace-home .market-search-row input,.marketplace-home .market-search-row select{min-width:120px;max-width:210px}
+.wishlist-toggle{border:1px solid #d6dce7;background:#fff;color:#173b72;border-radius:8px;padding:8px 12px;cursor:pointer}
+.wishlist-panel{margin:14px 0;padding:16px;border:1px solid #dce3ee;border-radius:12px;background:#fff}
+.wishlist-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #edf0f5;flex-wrap:wrap}
+.wishlist-row button{border:1px solid #ccd5e3;border-radius:7px;padding:7px 10px;background:#fff;cursor:pointer}
+@media(max-width:640px){.marketplace-home .market-search-row input,.marketplace-home .market-search-row select{max-width:none;width:100%}}
