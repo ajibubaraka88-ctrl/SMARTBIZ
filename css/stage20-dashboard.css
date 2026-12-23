@@ -1,0 +1,16 @@
+/* Stage 20 dashboard visual system */
+.s20-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start;width:100%;margin:0 auto}
+.s20-sidebar{background:#10233f;color:#fff;border-radius:18px;padding:18px 13px;position:sticky;top:16px;min-height:calc(100vh - 140px);display:flex;flex-direction:column;gap:16px}
+.s20-brand{display:flex;align-items:center;gap:10px;padding:4px 7px 15px;border-bottom:1px solid #ffffff25}
+.s20-brand img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:#fff}
+.s20-brand span{display:grid;line-height:1.15}.s20-brand b{font-size:13px;letter-spacing:.06em}.s20-brand small{font-size:10px;opacity:.75;letter-spacing:.13em}
+.s20-role{font-size:10px;font-weight:800;letter-spacing:.13em;color:#9fb7d6;padding:0 9px}
+.s20-nav{display:grid;gap:5px}.s20-nav-item{display:flex;align-items:center;gap:11px;text-align:left;border:0;background:transparent;color:#dce7f5;padding:11px 10px;border-radius:10px;font-size:13px;font-weight:650;cursor:pointer}.s20-nav-item:hover,.s20-nav-item.active{background:#2454a3;color:#fff}.s20-nav-icon{width:20px;text-align:center;font-size:17px}
+.s20-side-foot{margin-top:auto;border-top:1px solid #ffffff25;padding:13px 8px 2px;font-size:12px;color:#fff}.s20-side-foot small{color:#9fb7d6}
+.s20-main{min-width:0}.s20-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:5px 2px 18px;border-bottom:1px solid #e3eaf2;margin-bottom:18px}.s20-topbar small{color:#3266b7;font-size:10px;font-weight:800;letter-spacing:.12em}.s20-topbar h1{margin:5px 0;font-size:25px;color:#142b49}.s20-topbar p{margin:0;color:#718096;font-size:13px}.s20-secure{font-size:11px;color:#23845b;background:#e9f8f0;border-radius:30px;padding:8px 11px;white-space:nowrap}
+.s20-content{min-width:0}.s20-content>.card,.s20-content>.subcard{box-shadow:0 5px 22px #10233f0b}
+.s20-seller-area{margin-top:16px}.s20-seller-tabs{display:flex;flex-wrap:wrap;gap:7px;background:#f0f4f9;border:1px solid #e0e8f2;border-radius:13px;padding:8px;margin-bottom:16px}.s20-tab{border:0;border-radius:9px;background:transparent;padding:10px 13px;color:#40536c;font-weight:700;font-size:12px;cursor:pointer}.s20-tab.active{background:#245bd5;color:white;box-shadow:0 3px 10px #245bd533}.s20-seller-group{min-width:0}.s20-seller-group>.subcard,.s20-seller-group>.columns,.s20-seller-group>.sales-kpis,.s20-seller-group>.section-heading{margin-bottom:15px}
+.s20-seller-group[data-group="overview"]>.workspace-heading{background:#f4f7fc;border:1px solid #e4ebf5;border-radius:14px;padding:17px}
+.s20-seller-group[data-group="overview"]>.notice{margin-top:12px}
+@media(max-width:900px){.s20-layout{grid-template-columns:1fr;gap:13px}.s20-sidebar{position:relative;top:auto;min-height:0;padding:12px;border-radius:14px}.s20-brand{padding-bottom:9px}.s20-nav{display:flex;overflow-x:auto;padding-bottom:3px}.s20-nav-item{white-space:nowrap;flex:0 0 auto}.s20-side-foot{display:none}.s20-topbar h1{font-size:21px}.s20-secure{display:none}}
+@media(max-width:560px){.s20-topbar{align-items:flex-start}.s20-tab{padding:9px 10px;font-size:11px}.s20-seller-tabs{gap:4px;padding:6px}}
