@@ -1,4 +1,4 @@
-/* SmartBiz Stage 19 — Security, Performance & Quality Assurance */
+/* BLESSYL SMART MARKET Stage 19 — Security, Performance & Quality Assurance */
 (()=>{
  'use strict';
  const $=id=>document.getElementById(id);

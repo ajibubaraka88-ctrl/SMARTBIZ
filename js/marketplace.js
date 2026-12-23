@@ -15,7 +15,7 @@
   const promos=new Map((promoResult.data||[]).map(x=>[x.product_id,x]));
   all=all.map(p=>{const promo=promos.get(p.id);if(!promo)return p;const original=Number(p.selling_price);const discount=promo.discount_type==='percent'?original*Number(promo.discount_value)/100:Number(promo.discount_value);const sale=Math.max(0,Math.round((original-discount)*100)/100);return {...p,original_price:original,selling_price:sale,promotion:promo}});
   window.SMARTBIZ_MARKET_PRODUCTS=all;window.dispatchEvent(new CustomEvent('smartbiz:market-loaded',{detail:{products:all}}));
-  const cats=[...new Set(all.map(x=>x.category||x.shop.category).filter(Boolean))].sort();$('marketCategory').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('marketMessage').textContent=`${all.length} product${all.length===1?'':'s'} from approved SmartBiz shops`;render();
+  const cats=[...new Set(all.map(x=>x.category||x.shop.category).filter(Boolean))].sort();$('marketCategory').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('marketMessage').textContent=`${all.length} product${all.length===1?'':'s'} from approved BLESSYL SMART MARKET shops`;render();
  }
 
  async function wishlistRows(){

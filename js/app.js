@@ -2,9 +2,9 @@
 let client=null,user=null,mode='login',lang='en',business=null,products=[];
 const $=id=>document.getElementById(id);
 const words={
- en:{login:'Log in',signup:'Create account',welcome:'Welcome back',signupTitle:'Create your account',loginDesc:'Log in to open your SmartBiz workspace.',signupDesc:'Use your email address to get started.',logout:'Log out',loading:'Loading...',empty:'No businesses yet. Create your first workspace.',open:'Open workspace',created:'Business workspace created.',setup:'Add your Supabase URL and Publishable Key in js/config.js.',businessNext:'Your business workspace is ready.',change:'Change workspace',productSaved:'Product saved successfully.',stockSaved:'Stock updated successfully.',noProducts:'No products yet. Add your first product.',low:'LOW STOCK',ok:'In stock',searchEmpty:'No matching products found.',movementsEmpty:'No stock movements yet.',confirmDelete:'Delete this product? This cannot be undone.',delete:'Delete',edit:'Edit'
+ en:{login:'Log in',signup:'Create account',welcome:'Welcome back',signupTitle:'Create your account',loginDesc:'Log in to open your BLESSYL SMART MARKET workspace.',signupDesc:'Use your email address to get started.',logout:'Log out',loading:'Loading...',empty:'No businesses yet. Create your first workspace.',open:'Open workspace',created:'Business workspace created.',setup:'Add your Supabase URL and Publishable Key in js/config.js.',businessNext:'Your business workspace is ready.',change:'Change workspace',productSaved:'Product saved successfully.',stockSaved:'Stock updated successfully.',noProducts:'No products yet. Add your first product.',low:'LOW STOCK',ok:'In stock',searchEmpty:'No matching products found.',movementsEmpty:'No stock movements yet.',confirmDelete:'Delete this product? This cannot be undone.',delete:'Delete',edit:'Edit'
  },
- sw:{login:'Ingia',signup:'Fungua akaunti',welcome:'Karibu tena',signupTitle:'Fungua akaunti yako',loginDesc:'Ingia ili kufungua eneo lako la SmartBiz.',signupDesc:'Tumia barua pepe yako kuanza.',logout:'Toka',loading:'Inapakia...',empty:'Bado huna biashara. Tengeneza eneo lako la kwanza.',open:'Fungua eneo',created:'Eneo la biashara limetengenezwa.',setup:'Weka Supabase URL na Publishable Key kwenye js/config.js.',businessNext:'Eneo lako la biashara liko tayari.',change:'Badilisha biashara',productSaved:'Bidhaa imehifadhiwa.',stockSaved:'Stoo imesasishwa.',noProducts:'Bado hakuna bidhaa. Ongeza bidhaa yako ya kwanza.',low:'STOO NDOGO',ok:'Ipo stoo',searchEmpty:'Hakuna bidhaa zilizopatikana.',movementsEmpty:'Bado hakuna historia ya mabadiliko ya stoo.',confirmDelete:'Unataka kufuta bidhaa hii?',delete:'Futa',edit:'Hariri'
+ sw:{login:'Ingia',signup:'Fungua akaunti',welcome:'Karibu tena',signupTitle:'Fungua akaunti yako',loginDesc:'Ingia ili kufungua eneo lako la BLESSYL SMART MARKET.',signupDesc:'Tumia barua pepe yako kuanza.',logout:'Toka',loading:'Inapakia...',empty:'Bado huna biashara. Tengeneza eneo lako la kwanza.',open:'Fungua eneo',created:'Eneo la biashara limetengenezwa.',setup:'Weka Supabase URL na Publishable Key kwenye js/config.js.',businessNext:'Eneo lako la biashara liko tayari.',change:'Badilisha biashara',productSaved:'Bidhaa imehifadhiwa.',stockSaved:'Stoo imesasishwa.',noProducts:'Bado hakuna bidhaa. Ongeza bidhaa yako ya kwanza.',low:'STOO NDOGO',ok:'Ipo stoo',searchEmpty:'Hakuna bidhaa zilizopatikana.',movementsEmpty:'Bado hakuna historia ya mabadiliko ya stoo.',confirmDelete:'Unataka kufuta bidhaa hii?',delete:'Futa',edit:'Hariri'
  }};
 const t=k=>words[lang][k]||k;
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +29,7 @@ async function workspace(u){
    await client.auth.signOut();
    $('welcomePanel').classList.remove('hidden');
    $('logoutBtn').classList.add('hidden');
-   msg('authMessage','This SmartBiz account is currently suspended. Please contact SmartBiz support or an administrator.');
+   msg('authMessage','This BLESSYL SMART MARKET account is currently suspended. Please contact BLESSYL SMART MARKET support or an administrator.');
    return;
  }
  if(profile.account_type==='admin'){
@@ -114,15 +114,15 @@ async function loadSellerApplicationStatus(profile){
  if(error){msg('sellerApplicationMessage',error.message);return}
  if(profile.seller_status==='pending'){
    $('sellerStatusTitle').textContent='Application under review';
-   $('sellerStatusText').textContent='Your seller application has been submitted. SmartBiz administrators will review it.';
+   $('sellerStatusText').textContent='Your seller application has been submitted. BLESSYL SMART MARKET administrators will review it.';
    form.classList.add('hidden');
  }else if(profile.seller_status==='rejected'){
    $('sellerStatusTitle').textContent='Application not approved';
-   $('sellerStatusText').textContent=(data?.admin_notes?('Admin note: '+data.admin_notes+' — '):'')+'Please contact SmartBiz support if you need help with your application.';
+   $('sellerStatusText').textContent=(data?.admin_notes?('Admin note: '+data.admin_notes+' — '):'')+'Please contact BLESSYL SMART MARKET support if you need help with your application.';
    form.classList.add('hidden');
  }else{
    $('sellerStatusTitle').textContent='Apply to become a seller';
-   $('sellerStatusText').textContent='Complete your business details. Your shop will not be listed publicly until SmartBiz approves your application.';
+   $('sellerStatusText').textContent='Complete your business details. Your shop will not be listed publicly until BLESSYL SMART MARKET approves your application.';
    form.classList.remove('hidden');
  }
 }
@@ -181,7 +181,7 @@ $('sellerApplicationForm').onsubmit=async e=>{
  });
  btn.disabled=false;
  if(error){msg('sellerApplicationMessage',error.message);return}
- msg('sellerApplicationMessage','Application submitted successfully. Your shop is waiting for SmartBiz approval.');
+ msg('sellerApplicationMessage','Application submitted successfully. Your shop is waiting for BLESSYL SMART MARKET approval.');
  await workspace(user);
 };
 $('refreshApplicationsBtn').onclick=loadSellerApplications;

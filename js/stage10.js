@@ -1,4 +1,4 @@
-/* SmartBiz Stage 10 — manual payment recording and delivery tracking.
+/* BLESSYL SMART MARKET Stage 10 — manual payment recording and delivery tracking.
    Gateway processing is intentionally not claimed or simulated. */
 (()=>{
  const $=id=>document.getElementById(id); const cfg=window.SMARTBIZ_CONFIG;
@@ -12,12 +12,12 @@
  async function rpc(name,args){const {error}=await db.rpc(name,args);if(error)throw error;}
  function addCheckoutFields(){const select=$('checkoutPayment');if(!select)return;
   select.innerHTML='<option value="cash_on_delivery">Cash on delivery / collection</option><option value="mobile_money">Mobile money (M-Pesa, Tigo Pesa, Airtel Money)</option><option value="bank_transfer">Bank transfer</option>';
-  let note=$('stage10CheckoutNotice');if(!note){note=document.createElement('div');note.id='stage10CheckoutNotice';note.className='notice compact';note.textContent='Payment is recorded and verified manually. SmartBiz does not collect or process money in this stage. For mobile money or bank transfer, you will submit a transaction reference after placing the order.';select.parentNode.appendChild(note)}
+  let note=$('stage10CheckoutNotice');if(!note){note=document.createElement('div');note.id='stage10CheckoutNotice';note.className='notice compact';note.textContent='Payment is recorded and verified manually. BLESSYL SMART MARKET does not collect or process money in this stage. For mobile money or bank transfer, you will submit a transaction reference after placing the order.';select.parentNode.appendChild(note)}
  }
  async function loadCustomer(){const box=$('customerOrders');if(!box)return;const {data:u}=await db.auth.getUser();if(!u.user)return;
   const {data,error}=await db.from('marketplace_orders').select('id,order_number,subtotal,delivery_fee,order_status,payment_status,payment_method,payment_provider,payment_reference,payer_phone,payment_submitted_at,payment_note,delivery_status,delivery_tracking,delivery_note,created_at,businesses(name)').eq('customer_user_id',u.user.id).order('created_at',{ascending:false}).limit(50);
   if(error){box.textContent=error.message;return}if(!data?.length){box.textContent='You have not placed any orders yet.';return}
-  box.innerHTML=data.map(o=>`<article class="order-card order-wide stage10-order"><div class="order-card-head"><div><b>${esc(o.order_number)}</b><small>${esc(o.businesses?.name||'SmartBiz shop')} · ${new Date(o.created_at).toLocaleString()}</small></div><strong>${money(Number(o.subtotal)+Number(o.delivery_fee||0))}</strong></div>
+  box.innerHTML=data.map(o=>`<article class="order-card order-wide stage10-order"><div class="order-card-head"><div><b>${esc(o.order_number)}</b><small>${esc(o.businesses?.name||'BLESSYL SMART MARKET shop')} · ${new Date(o.created_at).toLocaleString()}</small></div><strong>${money(Number(o.subtotal)+Number(o.delivery_fee||0))}</strong></div>
    <div class="stage10-status-grid"><span>Order: <b>${esc(label(o.order_status))}</b></span><span>Payment: <b>${esc(label(o.payment_status))}</b></span><span>Delivery: <b>${esc(label(o.delivery_status))}</b></span></div>
    <p class="muted">${esc(paymentLabel(o))} · Items ${money(o.subtotal)} · Delivery ${money(o.delivery_fee)}</p>
    ${o.payment_provider?`<p class="muted">Provider: ${esc(o.payment_provider)} · Reference: ${esc(o.payment_reference||'—')} ${o.payer_phone?'· Phone: '+esc(o.payer_phone):''}</p>`:''}

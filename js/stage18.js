@@ -1,4 +1,4 @@
-/* SmartBiz Stage 18 — Admin & Marketplace Control */
+/* BLESSYL SMART MARKET Stage 18 — Admin & Marketplace Control */
 (()=>{
  'use strict';
  const $=id=>document.getElementById(id);
@@ -29,7 +29,7 @@
  let accounts=[],products=[],orders=[],reports=[],activity=[];
  async function query(table,select,opts={}){let q=db.from(table).select(select);if(opts.order)q=q.order(opts.order,{ascending:!!opts.ascending});if(opts.limit)q=q.limit(opts.limit);const r=await q; if(r.error)throw r.error;return r.data||[]}
  async function loadAll(){
-  db=window.SMARTBIZ_CLIENT;if(!db){status('s18Message','SmartBiz database connection is not ready.');return;}
+  db=window.SMARTBIZ_CLIENT;if(!db){status('s18Message','BLESSYL SMART MARKET database connection is not ready.');return;}
   status('s18Message','Refreshing marketplace control centre…');
   try{
    [accounts,products,orders,reports,activity]=await Promise.all([

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SmartBiz</title>
+  <title>BLESSYL SMART MARKET</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/stage13.css">
   <link rel="stylesheet" href="css/predictive-dashboard.css">
@@ -30,15 +30,15 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="#">SmartBiz</a>
+  <a class="brand" href="#" aria-label="BLESSYL SMART MARKET home"><img src="assets/blessyl-logo.webp" alt="BLESSYL SMART MARKET — Shop Smart, Live Better"></a>
   <div class="header-actions"><button id="browseMarketBtn" type="button">Marketplace</button><button id="openCartBtn" type="button">Cart <span id="cartCount">0</span></button><button id="openMessagesBtn" type="button">Messages <span id="headerMessageBadge" class="notification-badge hidden" aria-label="Unread messages">0</span></button><button id="headerAccountBtn" type="button">Sign in / Join</button><button id="languageBtn" type="button">Kiswahili</button><button id="logoutBtn" class="hidden" type="button">Log out</button></div>
 </header>
 <main>
   <section id="welcomePanel" class="welcome">
-    <div><small>YOUR BUSINESS, CLEARER</small><h1>Run your business with confidence.</h1><p>Bring your business records together and make better decisions with SmartBiz.</p><p class="pills">Products & stock · Sales records · Business insights</p></div>
+    <div><small>YOUR BUSINESS, CLEARER</small><h1>Run your business with confidence.</h1><p>Bring your business records together and make better decisions with BLESSYL SMART MARKET.</p><p class="pills">Products & stock · Sales records · Business insights</p></div>
     <section class="card">
       <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
-      <h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to open your SmartBiz workspace.</p>
+      <h2 id="authTitle">Welcome back</h2><p id="authDescription">Log in to open your BLESSYL SMART MARKET workspace.</p>
       <form id="authForm">
         <div id="fullNameWrap" class="hidden"><label for="fullName">Full name</label><input id="fullName" maxlength="120" autocomplete="name" placeholder="Your name"></div>
         <div id="accountTypeWrap" class="hidden"><label for="accountType">Account type</label><select id="accountType" required><option value="customer">Customer</option><option value="seller">Seller</option></select><small class="muted">Choose Customer to shop when marketplace features launch, or Seller to apply to open a shop.</small></div>
@@ -51,9 +51,9 @@
 
 
   <section id="marketplacePanel" class="hidden marketplace-home">
-    <div class="market-topline"><span>SMARTBIZ MARKETPLACE</span><span>Discover • Shop • Connect</span></div>
+    <div class="market-topline"><span>BLESSYL SMART MARKET</span><span>Discover • Shop • Connect</span></div>
     <section class="market-hero visual-hero">
-      <div class="hero-copy"><span class="hero-kicker">YOUR EVERYDAY MARKETPLACE</span><h1>Find what you need.<br><em>Support local shops.</em></h1><p>Explore products from trusted SmartBiz sellers across Tanzania.</p>
+      <div class="hero-copy"><span class="hero-kicker">YOUR EVERYDAY MARKETPLACE</span><h1>Find what you need.<br><em>Support local shops.</em></h1><p>Explore products from trusted BLESSYL SMART MARKET sellers across Tanzania.</p>
         <form id="heroSearchForm" class="hero-search"><input id="heroSearchInput" type="search" placeholder="Search phones, fashion, groceries..." aria-label="Search marketplace"><button class="primary" type="submit">Search</button></form>
         <div class="hero-benefits"><span>✓ Browse freely</span><span>✓ Local businesses</span><span>✓ TZS prices</span></div>
       </div><div class="hero-art"><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1000&q=85" alt="" onerror="this.style.display='none'"><div class="hero-float-card"><b>Shop local</b><span>Discover something great today</span></div></div>
@@ -78,13 +78,13 @@
       <p id="marketMessage" class="message" role="status">Loading marketplace...</p><div id="marketProductList" class="market-grid"></div>
       <div id="emptyMarketNote" class="empty-market-note hidden"><b>Our marketplace is getting ready!</b><span>Category inspiration is here. Product listings will appear as approved sellers publish their products.</span></div>
     </section>
-    <section class="seller-callout"><div><span class="eyebrow">GROW WITH SMARTBIZ</span><h2>Have products to sell?</h2><p>Bring your business online and connect with customers.</p></div><button id="becomeSellerBtn" class="primary" type="button">Open a seller account</button></section>
-    <div class="market-footer-note">SmartBiz connects customers with independent local businesses.</div>
+    <section class="seller-callout"><div><span class="eyebrow">GROW WITH BLESSYL SMART MARKET</span><h2>Have products to sell?</h2><p>Bring your business online and connect with customers.</p></div><button id="becomeSellerBtn" class="primary" type="button">Open a seller account</button></section>
+    <div class="market-footer-note">BLESSYL SMART MARKET connects customers with independent local businesses.</div>
     <button id="backFromMarket" class="back-market" type="button">Back to account</button>
   </section>
 
   <section id="customerPanel" class="card hidden role-panel">
-    <small>CUSTOMER ACCOUNT</small><h1>Welcome to SmartBiz</h1>
+    <small>CUSTOMER ACCOUNT</small><h1>Welcome to BLESSYL SMART MARKET</h1>
     <p id="customerWelcome">Your customer account is active.</p>
     <div class="customer-actions"><button id="customerBrowseBtn" class="primary" type="button">Continue shopping</button><button id="customerCartBtn" type="button">View shopping cart</button><button id="customerMessagesBtn" type="button">My messages <span id="customerMessageBadge" class="notification-badge hidden">0</span></button></div>
     <h2 class="order-heading">My orders <span id="customerOrderBadge" class="notification-badge hidden">0</span></h2><p id="customerOrderMessage" class="message" role="status"></p><div id="customerOrders" class="order-list">Your orders will appear here.</div>
@@ -101,12 +101,12 @@
       <label for="checkoutLocation">Delivery address / location *</label><textarea id="checkoutLocation" required maxlength="500" rows="3" placeholder="Area, street, ward and city"></textarea>
       <label for="checkoutNotes">Order notes (optional)</label><textarea id="checkoutNotes" maxlength="500" rows="2"></textarea>
       <label for="checkoutPayment">Preferred payment method *</label><select id="checkoutPayment" required><option value="cash_on_delivery">Cash on delivery / collection</option><option value="mobile_money">Mobile money (payment arranged with seller)</option><option value="bank_transfer">Bank transfer (payment arranged with seller)</option></select>
-      <div class="notice compact">No payment is collected by SmartBiz in this stage. Your order is submitted as payment pending.</div>
+      <div class="notice compact">No payment is collected by BLESSYL SMART MARKET in this stage. Your order is submitted as payment pending.</div>
       <button id="placeOrderBtn" class="primary" type="submit">Place order</button>
     </form></section>
   </section>
 
-  <section id="messagesPanel" class="card hidden role-panel"><div class="section-title"><div><small>SMARTBIZ CONNECT</small><h1>Messages</h1><p>Talk directly with customers and shops.</p></div><button id="messagesBackBtn" type="button">Back</button></div><p id="messagesNotice" class="message" role="status"></p><div class="messaging-layout"><aside class="conversation-sidebar"><div class="conversation-sidebar-head"><h3>Conversations</h3><button id="refreshConversationsBtn" type="button">Refresh</button></div><div id="conversationList" class="conversation-list">Loading conversations...</div></aside><section class="conversation-thread"><div id="threadHeading" class="thread-heading">Select a conversation to view messages.</div><div id="messageList" class="message-list"><div class="thread-empty">Your messages will appear here.</div></div><form id="messageForm" class="message-compose"><textarea id="messageInput" rows="2" maxlength="3000" placeholder="Write a message..." required></textarea><button id="sendMessageBtn" class="primary" type="submit">Send message</button></form></section></div></section>
+  <section id="messagesPanel" class="card hidden role-panel"><div class="section-title"><div><small>BLESSYL CONNECT</small><h1>Messages</h1><p>Talk directly with customers and shops.</p></div><button id="messagesBackBtn" type="button">Back</button></div><p id="messagesNotice" class="message" role="status"></p><div class="messaging-layout"><aside class="conversation-sidebar"><div class="conversation-sidebar-head"><h3>Conversations</h3><button id="refreshConversationsBtn" type="button">Refresh</button></div><div id="conversationList" class="conversation-list">Loading conversations...</div></aside><section class="conversation-thread"><div id="threadHeading" class="thread-heading">Select a conversation to view messages.</div><div id="messageList" class="message-list"><div class="thread-empty">Your messages will appear here.</div></div><form id="messageForm" class="message-compose"><textarea id="messageInput" rows="2" maxlength="3000" placeholder="Write a message..." required></textarea><button id="sendMessageBtn" class="primary" type="submit">Send message</button></form></section></div></section>
 
   <section id="sellerOrdersPanel" class="card hidden role-panel"><button id="sellerOrdersBack" type="button">Back to seller workspace</button><small>SELLER WORKSPACE</small><h2>Customer orders</h2><p>Orders containing products from your shop.</p><button id="refreshSellerOrders" type="button">Refresh orders</button><p id="sellerOrderMessage" class="message"></p><div id="sellerOrders" class="order-list">Loading orders...</div></section>
 
@@ -124,7 +124,7 @@
   </section>
 
   <section id="adminPanel" class="card hidden role-panel">
-    <small>SMARTBIZ ADMINISTRATION</small><h1>Seller applications</h1>
+    <small>BLESSYL ADMINISTRATION</small><h1>Seller applications</h1>
     <p>Review seller applications before their shops and products become visible in the marketplace.</p>
     <button id="refreshApplicationsBtn" type="button">Refresh applications</button>
     <p id="adminMessage" class="message" role="status"></p>
@@ -195,7 +195,7 @@
           <button class="primary" id="saveShopBtn">Save shop profile</button>
         </form>
         <p id="shopMessage" class="message" role="status"></p>
-        <div class="notice compact">Saving your profile does not publish it. SmartBiz will introduce public shop listings in the marketplace stage.</div>
+        <div class="notice compact">Saving your profile does not publish it. BLESSYL SMART MARKET will introduce public shop listings in the marketplace stage.</div>
       </section>
 
       <div class="section-heading"><div><small>STAGE 3</small><h2>Products & inventory</h2></div><button id="refreshProductsBtn" type="button">Refresh</button></div>
@@ -282,7 +282,7 @@
 
   <section id="reviewsPanel" class="card hidden role-panel">
     <button id="reviewsBack" type="button">← Back</button>
-    <small>SMARTBIZ COMMUNITY</small><h2>Product ratings & reviews</h2>
+    <small>BLESSYL COMMUNITY</small><h2>Product ratings & reviews</h2>
     <p class="muted">Share an honest review after your order has been delivered. Reviews from verified buyers are labelled accordingly.</p>
     <div id="reviewPanelContent"></div>
   </section>
@@ -292,5 +292,5 @@
     <p class="muted">Read feedback on products from your shop.</p><div id="sellerReviewsList">Loading reviews...</div>
   </section>
 </main>
-<footer>© <span id="year"></span> SmartBiz — Smarter business decisions.</footer>
+<footer>© <span id="year"></span> BLESSYL SMART MARKET — Smarter business decisions.</footer>
 </body></html>
