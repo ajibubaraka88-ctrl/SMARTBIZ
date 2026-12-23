@@ -59,5 +59,5 @@
  async function reportAction(id){const sel=document.querySelector(`[data-report-status="${id}"]`),notes=prompt('Optional administrator note:','')||'';try{const {error}=await db.rpc('smartbiz_admin_review_report',{report_id_input:id,status_input:sel.value,notes_input:notes});if(error)throw error;status('s18Message','Report updated.');await loadAll();}catch(e){status('s18Message',e.message||String(e));}}
  function renderActivity(){if(!$('s18ActivityList'))return;$('s18ActivityList').innerHTML=activity.map(a=>`<article class="s18-card"><div><b>${esc(a.action.replaceAll('_',' '))}</b><p>${esc(a.target_type)} · ${esc(a.target_id||'')}</p><small>${new Date(a.created_at).toLocaleString()} · Admin ${esc(a.admin_user_id)}</small><pre>${esc(JSON.stringify(a.details||{},null,2))}</pre></div></article>`).join('')||'<p class="muted">No administrative actions recorded yet.</p>';}
  function start(){if(!window.SMARTBIZ_PROFILE||window.SMARTBIZ_PROFILE.account_type!=='admin')return;panel();loadAll();}
- document.addEventListener('DOMContentLoaded',()=>{document.addEventListener('smartbiz:admin-ready',start);if(window.SMARTBIZ_PROFILE?.account_type==='admin')start();});
+ document.addEventListener('DOMContentLoaded',()=>{window.addEventListener('smartbiz:admin-ready',start);if(window.SMARTBIZ_PROFILE?.account_type==='admin')start();});
 })();
